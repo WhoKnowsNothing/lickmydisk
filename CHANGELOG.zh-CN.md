@@ -6,6 +6,10 @@ SuckMyDisk 的所有重要变化都记在这里。格式参照 [Keep a Changelog
 
 ## [未发布]
 
+## [0.11.1] - 2026-12-15
+
+需要 macOS 15 或更高版本，支持 Apple 芯片和 Intel。已用 Developer ID 签名并通过 Apple 公证。从 0.11.0 升级会沿用现有索引，无需全盘重扫。
+
 ### 修复
 
 - **首次扫描不再被授权弹窗卡住。** 没开「完全磁盘访问」时，macOS 会询问是否允许 SuckMyDisk 访问 Apple Music、照片图库和网络卷上的文件，不回答扫描就一直停着。现在照片、音乐和视频的资料库以及网络卷会和「下载」「文稿」一样先跳过，等你开启完全磁盘访问后再计入。已经开启的不受影响。
@@ -285,7 +289,8 @@ SuckMyDisk 的所有重要变化都记在这里。格式参照 [Keep a Changelog
 - 中文和英文，跟随系统语言。
 - **`smd` 命令行**，和 App 用同一个引擎、同一份索引：`smd things`、`smd reclaim`（默认只预演）、`smd hibernate`、`smd wake`、`smd journal`。
 
-[未发布]: https://github.com/kadaliao/suck-my-disk/compare/v0.11.0...HEAD
+[未发布]: https://github.com/kadaliao/suck-my-disk/compare/v0.11.1...HEAD
+[0.11.1]: https://github.com/kadaliao/suck-my-disk/compare/v0.11.0...v0.11.1
 [0.11.0]: https://github.com/kadaliao/suck-my-disk/compare/v0.10.2...v0.11.0
 [0.10.2]: https://github.com/kadaliao/suck-my-disk/compare/v0.10.1...v0.10.2
 [0.10.1]: https://github.com/kadaliao/suck-my-disk/compare/v0.10.0...v0.10.1
