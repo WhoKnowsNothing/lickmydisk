@@ -8,6 +8,10 @@ All notable changes to SuckMyDisk. The format follows
 
 ## [Unreleased]
 
+## [0.11.0] - 2026-12-15
+
+Requires macOS 15 or later on Apple silicon or Intel. Signed with Developer ID and notarized by Apple. Upgrading from 0.10.2 keeps your existing index and needs no full scan.
+
 ### Added
 
 - **macOS 15 (Sequoia) is supported**, for the app and `smd`; until now both needed macOS 26. The app uses standard materials and buttons there, and keeps Liquid Glass on macOS 26 and later ([#11](https://github.com/kadaliao/suck-my-disk/issues/11)).
@@ -474,7 +478,8 @@ Developer ID and notarized.
   `smd reclaim` (dry run by default), `smd hibernate`, `smd wake`,
   `smd journal`.
 
-[Unreleased]: https://github.com/kadaliao/suck-my-disk/compare/v0.10.2...HEAD
+[Unreleased]: https://github.com/kadaliao/suck-my-disk/compare/v0.11.0...HEAD
+[0.11.0]: https://github.com/kadaliao/suck-my-disk/compare/v0.10.2...v0.11.0
 [0.10.2]: https://github.com/kadaliao/suck-my-disk/compare/v0.10.1...v0.10.2
 [0.10.1]: https://github.com/kadaliao/suck-my-disk/compare/v0.10.0...v0.10.1
 [0.10.0]: https://github.com/kadaliao/suck-my-disk/compare/v0.9.1...v0.10.0
