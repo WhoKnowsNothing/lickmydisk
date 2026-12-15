@@ -71,7 +71,7 @@ SuckMyDisk 告诉你那*是什么*、能不能重新生成、删了实际能腾�
 
 ## 系统要求
 
-- macOS 15（Sequoia）或更新版本，Apple 芯片或 Intel 都行。Liquid Glass 效果要 macOS 26 才有，macOS 15 上用系统标准的材质和按钮。
+- macOS 15（Sequoia）或更新版本，Apple 芯片或 Intel 都行。Liquid Glass 效果要 macOS 26 才有，macOS 15 上用系统标准的材质和按钮。0.10.2 及更早的版本需要 macOS 26。
 - 建议开启「完全磁盘访问」，数字才完整（见下文）。
 
 ## 安装

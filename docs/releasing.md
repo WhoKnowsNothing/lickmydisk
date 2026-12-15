@@ -123,17 +123,17 @@ place to change it.
    and pre-releases, so a pre-release is the way to share a build without
    sending it to everyone.
 
-   Start the notes with the install line and the requirements line used so
-   far:
+   Start the notes with the install line and the requirements line. The
+   minimum macOS is `deploymentTarget` in `project.yml`:
 
    > **Install / 安装:** download `SuckMyDisk-<version>.dmg`, open it, and drag
    > SuckMyDisk into Applications. / 下载 `SuckMyDisk-<version>.dmg`，打开后把
    > SuckMyDisk 拖进「应用程序」。
    >
-   > Requires macOS 26 (Apple silicon or Intel). Signed with a Developer ID and
-   > notarized.
+   > Requires macOS 15 or later (Apple silicon or Intel). Signed with a
+   > Developer ID and notarized.
 
-8. **Homebrew.** Nothing to do: a scheduled workflow in
+8. **Homebrew.** Usually nothing to do: a scheduled workflow in
    [kadaliao/homebrew-tap](https://github.com/kadaliao/homebrew-tap) picks up
    the latest release within 6 hours and updates `Casks/suck-my-disk.rb` (the
    app) and `Formula/smd.rb` (the CLI). To update the tap right away:
@@ -141,6 +141,11 @@ place to change it.
    ```sh
    gh workflow run bump.yml -R kadaliao/homebrew-tap
    ```
+
+   The workflow only changes the version and checksum. If the minimum macOS
+   changed since the last release, also change `depends_on macos:` in both
+   files and the version in the tap's README, once the release is out: until
+   then the tap still installs the old one.
 
    Pre-releases are skipped. The tap downloads `SuckMyDisk-<version>.zip` and
    `smd-<version>-macos.zip`; if you rename them, change the URLs in the tap

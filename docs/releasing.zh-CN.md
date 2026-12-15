@@ -86,17 +86,19 @@
 
    发布就等于推送：一天之内，所有 0.5.0 及以后的副本都会下载并安装它（见[自动更新](architecture.zh-CN.md#自动更新updateupdater)）。它需要标签 `v<version>` 和 `.zip`、`SHA256SUMS` 两个附件，并且忽略草稿和 pre-release；想把某个构建分享出去、又不想推给所有人，就发成 pre-release。
 
-   说明开头先放安装说明，再放之前沿用的系统要求那一行：
+   说明开头先放安装说明，再放系统要求那一行。最低 macOS 版本以 `project.yml` 里的 `deploymentTarget` 为准：
 
    > **Install / 安装:** download `SuckMyDisk-<version>.dmg`, open it, and drag SuckMyDisk into Applications. / 下载 `SuckMyDisk-<version>.dmg`，打开后把 SuckMyDisk 拖进「应用程序」。
    >
-   > Requires macOS 26 (Apple silicon or Intel). Signed with a Developer ID and notarized.
+   > Requires macOS 15 or later (Apple silicon or Intel). Signed with a Developer ID and notarized.
 
-8. **Homebrew。** 不用手动做：[kadaliao/homebrew-tap](https://github.com/kadaliao/homebrew-tap) 的定时工作流会在 6 小时内跟上最新版本，更新 `Casks/suck-my-disk.rb`（App）和 `Formula/smd.rb`（命令行）。想马上更新：
+8. **Homebrew。** 一般不用手动做：[kadaliao/homebrew-tap](https://github.com/kadaliao/homebrew-tap) 的定时工作流会在 6 小时内跟上最新版本，更新 `Casks/suck-my-disk.rb`（App）和 `Formula/smd.rb`（命令行）。想马上更新：
 
    ```sh
    gh workflow run bump.yml -R kadaliao/homebrew-tap
    ```
+
+   这个工作流只改版本号和校验和。如果最低 macOS 版本和上一版不同，发布之后还要去 tap 里改两个文件的 `depends_on macos:` 和 README 里写的版本；发布之前别改，那时 tap 装的还是旧版本。
 
    pre-release 会被跳过。tap 下载的是 `SuckMyDisk-<version>.zip` 和 `smd-<version>-macos.zip`，改名时要去 tap 里一起改下载地址。这个 cask 标了 `auto_updates`：用 Homebrew 装 App 的人照样通过 App 内更新拿到新版本，所以 tap 影响的是新安装和 `brew upgrade smd`。cask 的 `binary` 一行链接的是 App 里的 `Contents/Helpers/smd`，挪了位置要去 cask 里一起改。
 

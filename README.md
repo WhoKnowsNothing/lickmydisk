@@ -83,7 +83,8 @@ back.
 ## Requirements
 
 - macOS 15 (Sequoia) or later, Apple silicon or Intel. Liquid Glass needs
-  macOS 26; macOS 15 gets standard materials and buttons.
+  macOS 26; macOS 15 gets standard materials and buttons. Versions up to
+  0.10.2 need macOS 26.
 - Full Disk Access is recommended for complete numbers (see below).
 
 ## Install
