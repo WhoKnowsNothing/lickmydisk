@@ -49,8 +49,8 @@ brings the icon back.
 ## Full Disk Access
 
 macOS asks for permission before an app reads some folders: Desktop,
-Documents, Downloads, iCloud Drive, other apps' containers and external
-volumes. Instead of raising a dialog for each one, SuckMyDisk leaves those
+Documents, Downloads, iCloud Drive, photo, music and TV libraries, other apps'
+containers, and external and network volumes. Instead of raising a dialog for each one, SuckMyDisk leaves those
 folders out until it has Full Disk Access, and the overview shows a banner
 saying what is missing. [External disks](#external-disks) are scanned as soon
 as they are plugged in once SuckMyDisk has Full Disk Access; without it, a

@@ -195,6 +195,62 @@ private func write(_ path: String, mb: Int = 0, text: String = "x") throws {
         #expect(tree.find(r + "/ok").map { tree.size($0) } ?? 0 > 2_000_000)
     }
 
+    /// Photos libraries are protected wherever they are in Pictures, under any name.
+    @Test func librariesInAFolderAreNeverOpened() throws {
+        let f = try Fixture()
+        let r = dataRoot(f)
+        try write(r + "/Pictures/Mine.photoslibrary/originals/a.bin", mb: 2)
+        try write(r + "/Pictures/2019/Trip/Old.PhotosLibrary/b.bin", mb: 2)
+        try write(r + "/Pictures/2019/c.bin", mb: 2)
+        try write(r + "/Pictures/photoslibrary/d.bin", mb: 2)
+        try write(r + "/Backup/Copy.photoslibrary/e.bin", mb: 2)
+        let skip = [r + "/Pictures/*.photoslibrary"]
+        var o = ScanOptions()
+        o.skip = skip
+        let tree = ScanTree.scan(roots: [r], options: o)!
+        func size(_ p: String) -> UInt64? { tree.find(r + p).map { tree.size($0) } }
+        for p in ["/Pictures/Mine.photoslibrary", "/Pictures/2019/Trip/Old.PhotosLibrary"] {
+            let n = try #require(tree.find(r + p))
+            #expect(tree.node(n).pointee.flags & SM_F_DENIED != 0)
+            #expect(tree.size(n) == 0)
+        }
+        #expect(size("/Pictures/2019") ?? 0 > 2_000_000)
+        #expect(size("/Pictures/photoslibrary") ?? 0 > 2_000_000)
+        #expect(size("/Backup/Copy.photoslibrary") ?? 0 > 2_000_000)
+
+        let live = LiveIndex(since: 0)
+        live.skip = skip
+        try write(r + "/Pictures/Mine.photoslibrary/originals/f.bin", mb: 2)
+        try write(r + "/Pictures/New.photoslibrary/g.bin", mb: 2)
+        try write(r + "/Pictures/h.bin", mb: 2)
+        _ = update(tree, live, root: r, ["Pictures", "Pictures/Mine.photoslibrary/originals", "Pictures/New.photoslibrary"])
+        #expect(size("/Pictures/Mine.photoslibrary") == 0)
+        #expect(size("/Pictures/New.photoslibrary") ?? 0 == 0)
+        #expect(tree.find(r + "/Pictures/h.bin") != nil)
+    }
+
+    @Test func everyPromptingFolderIsCovered() {
+        let h = Firmlinks.dataPath(NSHomeDirectory()), roots = Privacy.promptingRoots
+        // Found by opening every folder of a Mac with the stock apps set up, one by one (macOS 15.0).
+        for p in ["/Desktop", "/Documents/a", "/Downloads", "/Music/Music/Media.localized", "/Music/iTunes", "/Movies/TV",
+                  "/Pictures/Photos Library.photoslibrary", "/Pictures/Old/Trip.photoslibrary/originals/0",
+                  "/Pictures/Photo Booth Library/Pictures", "/Library/Photos/Libraries/Syndication.photoslibrary",
+                  "/Library/Caches/com.apple.Music", "/Library/Caches/com.apple.TV"] {
+            #expect(Privacy.isInside(h + p, roots), "\(p)")
+        }
+        for p in ["", "/Music", "/Music/GarageBand", "/Movies", "/Movies/TV Shows", "/Pictures", "/Pictures/2019",
+                  "/Pictures/photoslibrary.txt", "/Library/Photos", "/Library/Caches", "/Backup/Copy.photoslibrary"] {
+            #expect(!Privacy.isInside(h + p, roots), "\(p)")
+        }
+        // autofs mounts /home on every Mac unless someone turned it off.
+        var s = statfs()
+        let home = Firmlinks.dataRoot + "/home"
+        if statfs(home, &s) == 0, withUnsafeBytes(of: &s.f_fstypename, { String(decoding: $0.prefix { $0 != 0 }, as: UTF8.self) }) == "autofs" {
+            #expect(roots.contains(home))
+        }
+        #expect(!Privacy.isInside(Firmlinks.dataRoot, roots))
+    }
+
     @Test func fsEventsDriveTheUpdate() async throws {
         let f = try Fixture()
         let r = dataRoot(f)

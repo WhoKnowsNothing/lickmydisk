@@ -105,7 +105,14 @@ App 关了一段时间再打开，追上改动大约要 0.3–1 秒；持续跟�
 
 ## 隐私
 
-没有完全磁盘访问时，读桌面、文稿、下载、iCloud 云盘、`~/Library/Containers`、`~/Library/Group Containers` 或 `/Volumes` 会弹出授权对话框。进程没有完全磁盘访问时（检测方法是试着打开 TCC 数据库，这一步永远不会弹窗），`Privacy.rootsToSkip()` 返回这些目录，扫描器、实时更新和识别器都不会碰它们。`LiveIndexTests.privacyPromptingFoldersAreNeverOpened` 专门守着这一点。`--snapshot` 和 `--demo` 模式会设置 `Privacy.alwaysSkip`，绝不碰这些目录。
+没有完全磁盘访问时，读某些目录会弹出授权对话框，打开目录的线程会一直等到有人回答：
+
+- 桌面、文稿、下载、iCloud 云盘、`~/Library/CloudStorage`、`~/Library/Containers`、`~/Library/Group Containers` 和 `/Volumes`；
+- 照片图库：`~/Pictures` 下任意深度的 `*.photoslibrary`（放在别处 macOS 不会问）、`~/Pictures/Photo Booth Library` 和 `~/Library/Photos/Libraries`；
+- 媒体资料库：`~/Music/Music`、`~/Music/iTunes` 和 `~/Movies/TV`，以及「音乐」和「视频」App 在 `~/Library/Caches` 里的目录；
+- 挂在 `/Volumes` 以外的网络卷：每台 Mac 都有的 autofs `/home`，或者挂在主目录里的网络共享。`Privacy.mountsInside()` 从挂载表里找出它们，读挂载表永远不会弹窗。
+
+进程没有完全磁盘访问时（检测方法是试着打开 TCC 数据库，这一步永远不会弹窗），`Privacy.rootsToSkip()` 返回以上全部，扫描器、实时更新和识别器都不会碰它们。`LiveIndexTests` 里的 `privacyPromptingFoldersAreNeverOpened`、`librariesInAFolderAreNeverOpened` 和 `everyPromptingFolderIsCovered` 专门守着这一点。要在新版 macOS 上查还有没有遗漏，就用一个测试 App 逐个打开目录，每次之间运行 `tccutil reset All <bundle id>`：一个弹窗被关掉以后，同一种权限的其他目录会直接报错，不再弹窗。`--snapshot` 和 `--demo` 模式会设置 `Privacy.alwaysSkip`，绝不碰这些目录。
 
 ## 识别（`Recognizers`、`Insights`）
 

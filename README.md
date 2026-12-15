@@ -130,8 +130,8 @@ If you install the app later, remove it and use the app's.
    half a minute to a minute. After that it follows the disk live.
 2. **Grant Full Disk Access** (System Settings → Privacy & Security → Full Disk
    Access → add SuckMyDisk). Without it, Desktop, Documents, Downloads, iCloud
-   Drive, other apps' data and external disks are left out instead of macOS
-   asking about each one. The overview shows a banner with a button that
+   Drive, photo and music libraries, other apps' data and external disks are
+   left out instead of macOS asking about each one. The overview shows a banner with a button that
    opens the right settings page.
 3. **Read the overview.** "You can safely free" is the total of the
    preselected items: only things that can be rebuilt or that a tool cleans

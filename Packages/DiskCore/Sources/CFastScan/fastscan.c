@@ -205,8 +205,17 @@ typedef struct task {
 
 typedef struct worker worker;
 
+// One entry of opts.skip, taken apart once: is_skipped runs for every folder on the disk.
+typedef struct {
+    const char *path;
+    size_t len;         // of the path, or of "<folder>/" before the '*'
+    const char *suffix; // NULL for a plain path
+    size_t suffix_len;
+} skip_rule;
+
 struct sm_scanner {
     sm_scan_opts opts;
+    skip_rule *skips;   // opts.nskip of them, pointing into opts.skip
     struct attrlist al;
     sm_tree *tree;
 
@@ -272,6 +281,15 @@ sm_scanner *sm_scanner_create(const sm_scan_opts *opts) {
     if (opts) s->opts = *opts;
     if (s->opts.threads <= 0) s->opts.threads = sm_default_threads();
     if (s->opts.big_file_threshold == 0) s->opts.big_file_threshold = 1u << 20;
+    if (s->opts.nskip > 0) {
+        s->skips = calloc((size_t)s->opts.nskip, sizeof(skip_rule));
+        if (!s->skips) abort();
+        for (int i = 0; i < s->opts.nskip; i++) {
+            const char *p = s->opts.skip[i], *star = strstr(p, "/*");
+            skip_rule r = {p, star ? (size_t)(star - p) + 1 : strlen(p), star ? star + 2 : NULL, star ? strlen(star + 2) : 0};
+            s->skips[i] = r;
+        }
+    }
     pthread_mutex_init(&s->qm, NULL);
     pthread_cond_init(&s->qc, NULL);
     for (int i = 0; i < SHARDS; i++) pthread_mutex_init(&s->shards[i].m, NULL);
@@ -307,6 +325,7 @@ void sm_scanner_free(sm_scanner *s) {
     for (int i = 0; i < SHARDS; i++) { free(s->shards[i].keys); pthread_mutex_destroy(&s->shards[i].m); }
     pthread_mutex_destroy(&s->qm);
     pthread_cond_destroy(&s->qc);
+    free(s->skips);
     free(s);
 }
 
@@ -688,8 +707,16 @@ static void read_dir(sm_scanner *s, worker *w, char *buf, int fd, bool collapsed
 }
 
 static bool is_skipped(const sm_scanner *s, const char *path) {
-    for (int i = 0; i < s->opts.nskip; i++)
-        if (strcmp(path, s->opts.skip[i]) == 0) return true;
+    size_t len = strlen(path);
+    for (int i = 0; i < s->opts.nskip; i++) {
+        const skip_rule *r = &s->skips[i];
+        if (r->suffix) {
+            if (len >= r->len + r->suffix_len && strcasecmp(path + len - r->suffix_len, r->suffix) == 0 &&
+                memcmp(path, r->path, r->len) == 0) return true;
+        } else if (len == r->len && memcmp(path, r->path, len) == 0) {
+            return true;
+        }
+    }
     return false;
 }
 

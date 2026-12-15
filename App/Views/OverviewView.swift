@@ -203,7 +203,8 @@ struct AccessBanner: View {
                 .font(.title2)
                 .foregroundStyle(.orange)
             VStack(alignment: .leading, spacing: 3) {
-                Text(L("下载、文稿、桌面和其他 App 的数据暂时没算进来", "Downloads, Documents, Desktop and other apps' data are not counted yet"))
+                Text(L("下载、文稿、桌面、照片和音乐图库、其他 App 的数据暂时没算进来",
+                       "Downloads, Documents, Desktop, photo and music libraries and other apps' data are not counted yet"))
                     .font(.callout.weight(.medium))
                 Text(L("macOS 读这些文件夹前要逐个询问。开启「完全磁盘访问」后一次到位，之后它们也会实时更新。",
                        "macOS asks before each of these can be read. Turn on Full Disk Access once and they are counted and followed live too."))

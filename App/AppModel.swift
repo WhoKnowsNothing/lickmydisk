@@ -548,6 +548,7 @@ final class AppModel {
 
     private func step(_ live: LiveIndex, _ tree: ScanTree) async {
         let t0 = Date()
+        live.skip = Privacy.rootsToSkip()  // again each time: a network share may have been mounted since
         let plan = await Task.detached(priority: .utility) { live.prepare(tree, mode: .live) }.value
         guard !Task.isCancelled, tree === self.tree else { return }
         if let why = plan.rescanAll {

@@ -105,8 +105,9 @@ typedef struct sm_scan_opts {
     bool no_collapse;            // never fold subtrees (for targeted scans)
     bool background;             // run worker threads at utility QoS
     uint32_t root_dev;           // if set, roots on another device become mount-point nodes
-    const char *const *skip;     // folders never opened (recorded as denied), e.g. ones
-    int nskip;                   //   macOS would ask the user about
+    const char *const *skip;     // folders never opened (recorded as denied), e.g. ones macOS
+    int nskip;                   //   would ask the user about: a path, or "<folder>/*<suffix>"
+                                 //   for all below it whose names end so (case ignored)
 } sm_scan_opts;
 
 typedef struct sm_tree sm_tree;

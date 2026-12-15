@@ -8,6 +8,10 @@ All notable changes to SuckMyDisk. The format follows
 
 ## [Unreleased]
 
+### Fixed
+
+- **The first scan no longer stops at permission dialogs.** Without Full Disk Access, macOS asked whether SuckMyDisk may access Apple Music, your photo library and files on a network volume, and the scan waited for an answer. Photo, music and TV libraries and network volumes are now left out until Full Disk Access is on, like Downloads and Documents already were. With Full Disk Access nothing changes.
+
 ## [0.11.0] - 2026-12-15
 
 Requires macOS 15 or later on Apple silicon or Intel. Signed with Developer ID and notarized by Apple. Upgrading from 0.10.2 keeps your existing index and needs no full scan.

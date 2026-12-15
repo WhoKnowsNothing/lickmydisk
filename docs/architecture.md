@@ -173,12 +173,28 @@ folder.
 
 ## Privacy
 
-Without Full Disk Access, reading Desktop, Documents, Downloads, iCloud Drive,
-`~/Library/Containers`, `~/Library/Group Containers` or `/Volumes` raises a
-consent dialog. `Privacy.rootsToSkip()` returns those folders when the process
-lacks Full Disk Access (checked by trying to open the TCC database, which never
-prompts), and the scanner, the live updater and the recognizers all leave them
-alone. `LiveIndexTests.privacyPromptingFoldersAreNeverOpened` guards this.
+Without Full Disk Access, reading some folders raises a consent dialog, and the
+thread that opened one waits until it is answered:
+
+- Desktop, Documents, Downloads, iCloud Drive, `~/Library/CloudStorage`,
+  `~/Library/Containers`, `~/Library/Group Containers` and `/Volumes`;
+- photo libraries: every `*.photoslibrary` at any depth in `~/Pictures`
+  (elsewhere macOS doesn't ask), `~/Pictures/Photo Booth Library` and
+  `~/Library/Photos/Libraries`;
+- media libraries: `~/Music/Music`, `~/Music/iTunes` and `~/Movies/TV`, and the
+  Music and TV apps' folders in `~/Library/Caches`;
+- network volumes mounted outside `/Volumes`: autofs' `/home`, which every Mac
+  has, or a share mounted in the home folder. `Privacy.mountsInside()` finds
+  them in the mount table, which never prompts.
+
+`Privacy.rootsToSkip()` returns all of these when the process lacks Full Disk
+Access (checked by trying to open the TCC database, which never prompts), and
+the scanner, the live updater and the recognizers all leave them alone.
+`LiveIndexTests.privacyPromptingFoldersAreNeverOpened`,
+`librariesInAFolderAreNeverOpened` and `everyPromptingFolderIsCovered` guard
+this. To look for more on a new macOS, open each folder from a test app and
+run `tccutil reset All <bundle id>` in between: once one dialog is dismissed,
+the other folders behind the same permission fail at once instead of asking.
 `--snapshot` and `--demo` runs set `Privacy.alwaysSkip` so they never touch
 them.
 

@@ -13,7 +13,7 @@ public struct ScanOptions: Sendable {
     public var background = false
     /// If set, roots on another device become mount-point nodes instead of being scanned.
     public var rootDevice: UInt32 = 0
-    /// Folders never opened (recorded as unreadable): see `Privacy`.
+    /// Folders never opened (recorded as unreadable): see `Privacy.promptingFolders` for the form.
     public var skip: [String] = []
     public init() {}
 
