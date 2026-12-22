@@ -6,6 +6,10 @@ SuckMyDisk 的所有重要变化都记在这里。格式参照 [Keep a Changelog
 
 ## [未发布]
 
+## [0.12.0] - 2026-12-22
+
+需要 macOS 15 或更高版本，支持 Apple 芯片和 Intel。已用 Developer ID 签名并通过 Apple 公证。从 0.11.1 升级会沿用现有索引，无需全盘重扫。
+
 ### 新增
 
 - **「开发缓存」里能看到开发工具占了多少空间（只给指引）**：Gradle（`~/.gradle`）、Maven（`~/.m2/repository`）、`/Library/Java/JavaVirtualMachines` 和 `~/Library/Java/JavaVirtualMachines` 下的每个 JDK、Android SDK 的每个组件和每台 Android 虚拟设备。每一项都写明在对应工具里怎么清（SDK Manager、Device Manager、`brew uninstall --cask`……），不能勾选，也不算进能腾出的空间。用符号链接挪到别处的文件夹（比如放在外接盘上的 SDK）会写明指向哪里，不显示大小。只给指引的条目现在在 App 里也显示大小，和 `smd things` 一致（[#13](https://github.com/kadaliao/suck-my-disk/issues/13)）。
@@ -293,7 +297,8 @@ SuckMyDisk 的所有重要变化都记在这里。格式参照 [Keep a Changelog
 - 中文和英文，跟随系统语言。
 - **`smd` 命令行**，和 App 用同一个引擎、同一份索引：`smd things`、`smd reclaim`（默认只预演）、`smd hibernate`、`smd wake`、`smd journal`。
 
-[未发布]: https://github.com/kadaliao/suck-my-disk/compare/v0.11.1...HEAD
+[未发布]: https://github.com/kadaliao/suck-my-disk/compare/v0.12.0...HEAD
+[0.12.0]: https://github.com/kadaliao/suck-my-disk/compare/v0.11.1...v0.12.0
 [0.11.1]: https://github.com/kadaliao/suck-my-disk/compare/v0.11.0...v0.11.1
 [0.11.0]: https://github.com/kadaliao/suck-my-disk/compare/v0.10.2...v0.11.0
 [0.10.2]: https://github.com/kadaliao/suck-my-disk/compare/v0.10.1...v0.10.2

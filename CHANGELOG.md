@@ -8,6 +8,10 @@ All notable changes to SuckMyDisk. The format follows
 
 ## [Unreleased]
 
+## [0.12.0] - 2026-12-22
+
+Requires macOS 15 or later on Apple silicon or Intel. Signed with Developer ID and notarized by Apple. Upgrading from 0.11.1 keeps your existing index and needs no full scan.
+
 ### Added
 
 - **Dev caches show the space developer tools take up, for guidance only**: Gradle (`~/.gradle`), Maven (`~/.m2/repository`), each JDK in `/Library/Java/JavaVirtualMachines` and `~/Library/Java/JavaVirtualMachines`, each Android SDK component and each Android virtual device. Every item says how to clean it in that tool (SDK Manager, Device Manager, `brew uninstall --cask`…); none can be ticked or counts toward what can be freed. A folder moved elsewhere behind a symlink, such as an SDK on an external disk, is shown with where it points and no size. Guidance items now show their size in the app too, as `smd things` already did ([#13](https://github.com/kadaliao/suck-my-disk/issues/13)).
@@ -490,7 +494,8 @@ Developer ID and notarized.
   `smd reclaim` (dry run by default), `smd hibernate`, `smd wake`,
   `smd journal`.
 
-[Unreleased]: https://github.com/kadaliao/suck-my-disk/compare/v0.11.1...HEAD
+[Unreleased]: https://github.com/kadaliao/suck-my-disk/compare/v0.12.0...HEAD
+[0.12.0]: https://github.com/kadaliao/suck-my-disk/compare/v0.11.1...v0.12.0
 [0.11.1]: https://github.com/kadaliao/suck-my-disk/compare/v0.11.0...v0.11.1
 [0.11.0]: https://github.com/kadaliao/suck-my-disk/compare/v0.10.2...v0.11.0
 [0.10.2]: https://github.com/kadaliao/suck-my-disk/compare/v0.10.1...v0.10.2
