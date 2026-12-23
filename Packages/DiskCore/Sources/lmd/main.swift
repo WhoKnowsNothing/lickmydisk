@@ -5,20 +5,20 @@ import Insights
 import Recognizers
 import Reclaim
 
-// smd — SuckMyDisk command line.
+// lmd — lickmydisk command line.
 //
-//   smd scan [paths…] [--threads N]      full scan (default: whole data volume), saves the index
-//   smd top [path] [-n N]                biggest items under a path, from the index
-//   smd things [disk] [--rescan] [--json] what is using space and what can be reclaimed
-//   smd reclaim [disk] [--select 1,2] [--add 3] [--remove 4] [--yes]
+//   lmd scan [paths…] [--threads N]      full scan (default: whole data volume), saves the index
+//   lmd top [path] [-n N]                biggest items under a path, from the index
+//   lmd things [disk] [--rescan] [--json] what is using space and what can be reclaimed
+//   lmd reclaim [disk] [--select 1,2] [--add 3] [--remove 4] [--yes]
 //                                        disk: an external disk's mount point, /Volumes/<name>
-//   smd hibernate <project> [--yes]      delete a project's rebuildable artifacts
-//   smd wake <project>                   show how to restore a hibernated project
-//   smd apps                             installed apps with the data they keep
-//   smd uninstall <app> [--keep-app] [--yes]
+//   lmd hibernate <project> [--yes]      delete a project's rebuildable artifacts
+//   lmd wake <project>                   show how to restore a hibernated project
+//   lmd apps                             installed apps with the data they keep
+//   lmd uninstall <app> [--keep-app] [--yes]
 //                                        an app and its data to the Trash, or only its caches
-//   smd journal                          what was done
-//   smd bench [path]                     scanner speed by thread count
+//   lmd journal                          what was done
+//   lmd bench [path]                     scanner speed by thread count
 
 setvbuf(stdout, nil, _IOLBF, 0)
 
@@ -195,12 +195,12 @@ func printReport(_ report: Report, verbose: Bool, disk: ExternalVolume? = nil) {
     }
     print(L("● 可再生，直接删除并记录恢复方法   ○ 你的文件，移到废纸篓   ✕ 永久清除的记录   [x] 预选",
             "● regenerable, deleted with a restore note   ○ yours, moved to the Trash   ✕ records erased for good   [x] preselected"))
-    let reclaim = "smd reclaim" + (disk.map { " " + shellQuote($0.path) } ?? "")
+    let reclaim = "lmd reclaim" + (disk.map { " " + shellQuote($0.path) } ?? "")
     print(L("下一步：\(reclaim)（先预演）· \(reclaim) --add 12 --remove 3 · 确认后加 --yes",
             "Next: \(reclaim) (dry run) · \(reclaim) --add 12 --remove 3 · add --yes to run"))
     if disk == nil {
         for v in ExternalVolumes.list() {
-            print(L("外接磁盘 \(v.name)：smd things \(shellQuote(v.path))", "External disk \(v.name): smd things \(shellQuote(v.path))"))
+            print(L("外接磁盘 \(v.name)：lmd things \(shellQuote(v.path))", "External disk \(v.name): lmd things \(shellQuote(v.path))"))
         }
     }
 }
@@ -404,7 +404,7 @@ case "reclaim":
 
 case "hibernate":
     guard let target = args.positional.first.map({ (($0 as NSString).expandingTildeInPath as NSString).standardizingPath }) else {
-        err("smd hibernate <project>"); exit(2)
+        err("lmd hibernate <project>"); exit(2)
     }
     guard let report = await currentReport() else { exit(1) }
     guard let project = report.things.first(where: { $0.kind == .project && $0.path == target }) else {
@@ -416,7 +416,7 @@ case "hibernate":
 
 case "wake":
     guard let target = args.positional.first.map({ (($0 as NSString).expandingTildeInPath as NSString).standardizingPath }) else {
-        err("smd wake <project>"); exit(2)
+        err("lmd wake <project>"); exit(2)
     }
     let store = try Store()
     let rows = try store.query("SELECT path, restore, ts FROM journal WHERE status='done' AND path LIKE ? ORDER BY ts", [.text(target + "%")])
@@ -447,11 +447,11 @@ case "apps":
         let size = Fmt.bytes(t.bytes)
         print("  " + String(repeating: " ", count: max(0, 9 - size.count)) + size + "  " + t.title + caches + opened + "  " + Fmt.home(t.path ?? ""))
     }
-    print(L("卸载：smd uninstall <应用>（先预演，确认后加 --yes）· 只清缓存：加 --keep-app",
-            "Uninstall: smd uninstall <app> (dry run; add --yes to run) · caches only: add --keep-app"))
+    print(L("卸载：lmd uninstall <应用>（先预演，确认后加 --yes）· 只清缓存：加 --keep-app",
+            "Uninstall: lmd uninstall <app> (dry run; add --yes to run) · caches only: add --keep-app"))
 
 case "uninstall":
-    guard let name = args.positional.first else { err("smd uninstall <app> [--keep-app] [--yes]"); exit(2) }
+    guard let name = args.positional.first else { err("lmd uninstall <app> [--keep-app] [--yes]"); exit(2) }
     guard let report = await currentReport() else { exit(1) }
     let apps = report.things.filter { $0.kind == .app }
     let path = ((name as NSString).expandingTildeInPath as NSString).standardizingPath
@@ -462,7 +462,7 @@ case "uninstall":
     }
     guard hits.count == 1, let app = hits.first else {
         if hits.isEmpty {
-            err(L("没找到这个应用：\(name)。smd apps 列出所有应用", "No installed app called \(name). smd apps lists them all"))
+            err(L("没找到这个应用：\(name)。lmd apps 列出所有应用", "No installed app called \(name). lmd apps lists them all"))
         } else {
             err(L("有几个同名的，用路径指定：", "Several match; give the path:"))
             for t in hits { err("  " + (t.path ?? t.title)) }
@@ -513,19 +513,19 @@ case "bench":
 
 default:
     print("""
-    smd — SuckMyDisk
+    lmd — lickmydisk
 
-      smd things [--rescan] [-v] [--json] [--days 30]   \(L("看看空间被谁占了、能腾出多少", "what uses space and what can go"))
-      smd reclaim [--add 3,5] [--remove 2] [--yes]      \(L("按预选清理（默认只预演）", "reclaim the preselection (dry run by default)"))
-      smd things /Volumes/<disk>                        \(L("外接磁盘上的项目和渲染帧", "projects and render frames on an external disk"))
-      smd reclaim /Volumes/<disk> [--yes]               \(L("清理外接磁盘上的预选项", "reclaim the preselection on an external disk"))
-      smd hibernate <project> [--yes]                   \(L("让一个项目休眠", "hibernate one project"))
-      smd apps                                          \(L("已安装的应用和它们的数据", "installed apps and their data"))
-      smd uninstall <app> [--keep-app] [--yes]          \(L("卸载应用（或只清它的缓存）", "uninstall an app (or clear only its caches)"))
-      smd wake <project>                                \(L("显示恢复命令", "show restore commands"))
-      smd scan [paths…]                                 \(L("全盘扫描并保存索引", "full scan, saves the index"))
-      smd top [path] [-n 25]                            \(L("某个目录下最大的东西", "biggest items under a path"))
-      smd journal                                       \(L("清理记录", "what was done"))
-      smd bench [path]                                  \(L("扫描速度测试", "scanner benchmark"))
+      lmd things [--rescan] [-v] [--json] [--days 30]   \(L("看看空间被谁占了、能腾出多少", "what uses space and what can go"))
+      lmd reclaim [--add 3,5] [--remove 2] [--yes]      \(L("按预选清理（默认只预演）", "reclaim the preselection (dry run by default)"))
+      lmd things /Volumes/<disk>                        \(L("外接磁盘上的项目和渲染帧", "projects and render frames on an external disk"))
+      lmd reclaim /Volumes/<disk> [--yes]               \(L("清理外接磁盘上的预选项", "reclaim the preselection on an external disk"))
+      lmd hibernate <project> [--yes]                   \(L("让一个项目休眠", "hibernate one project"))
+      lmd apps                                          \(L("已安装的应用和它们的数据", "installed apps and their data"))
+      lmd uninstall <app> [--keep-app] [--yes]          \(L("卸载应用（或只清它的缓存）", "uninstall an app (or clear only its caches)"))
+      lmd wake <project>                                \(L("显示恢复命令", "show restore commands"))
+      lmd scan [paths…]                                 \(L("全盘扫描并保存索引", "full scan, saves the index"))
+      lmd top [path] [-n 25]                            \(L("某个目录下最大的东西", "biggest items under a path"))
+      lmd journal                                       \(L("清理记录", "what was done"))
+      lmd bench [path]                                  \(L("扫描速度测试", "scanner benchmark"))
     """)
 }

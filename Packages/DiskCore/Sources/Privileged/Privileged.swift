@@ -6,9 +6,9 @@ import Security
 /// one thing: move an app from /Applications to the Trash of the person who asked, stopping
 /// first what that app left running in the background.
 public enum Privileged {
-    public static let appID = "com.kadaliao.SuckMyDisk"
+    public static let appID = "app.lickmydisk"
     /// The helper's launchd label, Mach service and signing identifier.
-    public static let helperID = "com.kadaliao.SuckMyDisk.helper"
+    public static let helperID = "app.lickmydisk.helper"
     /// In the app's `Contents/Library/LaunchDaemons`.
     public static let plistName = helperID + ".plist"
     /// Raised when the messages change. A helper still running from before an update answers

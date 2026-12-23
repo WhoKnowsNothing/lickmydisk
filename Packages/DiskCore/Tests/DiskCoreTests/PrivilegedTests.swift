@@ -17,7 +17,7 @@ import Recognizers
         var bin: String { home + "/.Trash" }
 
         init() throws {
-            let tmp = FileManager.default.temporaryDirectory.appendingPathComponent("smd-priv-" + UUID().uuidString).path
+            let tmp = FileManager.default.temporaryDirectory.appendingPathComponent("lmd-priv-" + UUID().uuidString).path
             try FileManager.default.createDirectory(atPath: tmp, withIntermediateDirectories: true)
             root = try #require(realpath(tmp, nil).map { p in defer { free(p) }; return String(cString: p) })
             for d in [apps, bin] { try FileManager.default.createDirectory(atPath: d, withIntermediateDirectories: true) }
@@ -58,7 +58,7 @@ import Recognizers
     /// macOS kills a copy of a system program started from somewhere else (its launch constraints),
     /// at least when the tests run from a launchd job, and protects a bundle whose program Apple signed.
     static let sleeper: String? = {
-        let dir = FileManager.default.temporaryDirectory.appendingPathComponent("smd-tests").path
+        let dir = FileManager.default.temporaryDirectory.appendingPathComponent("lmd-tests").path
         try? FileManager.default.createDirectory(atPath: dir, withIntermediateDirectories: true)
         let src = dir + "/sleeper.c", built = dir + "/sleeper-" + UUID().uuidString, exe = dir + "/sleeper"
         guard (try? "#include <unistd.h>\nint main(void) { for (;;) pause(); }\n"
@@ -121,7 +121,7 @@ import Recognizers
         #expect(refused(box.mover(admin: false).trash(app, for: getuid()), "administrator"))
         #expect(refused(box.mover().trash(app, for: 0), "administrator"))
         #expect(refused(box.mover().trash(box.apps + "/Gone.app", for: getuid()), "no longer exists"))
-        // Not an app inside, SuckMyDisk itself, a plain file.
+        // Not an app inside, lickmydisk itself, a plain file.
         try FileManager.default.createDirectory(atPath: box.apps + "/Empty.app", withIntermediateDirectories: true)
         #expect(refused(box.mover().trash(box.apps + "/Empty.app", for: getuid()), "not an app"))
         let me = try box.app("Me.app", id: Privileged.appID)
@@ -232,7 +232,7 @@ import Recognizers
 
     @Test func requirementOnlyTakesATeamID() {
         #expect(Privileged.requirement(identifier: Privileged.appID, team: "HMDAVG9B8J")
-                == "identifier \"com.kadaliao.SuckMyDisk\" and anchor apple generic and certificate leaf[subject.OU] = \"HMDAVG9B8J\"")
+                == "identifier \"app.lickmydisk\" and anchor apple generic and certificate leaf[subject.OU] = \"HMDAVG9B8J\"")
         for bad in ["", "short", "hmdavg9b8j", "HMDAVG9B8J\" or \"", "HMDAVG9B8JX"] {
             #expect(Privileged.requirement(identifier: Privileged.appID, team: bad) == nil, "\(bad)")
         }

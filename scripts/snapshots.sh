@@ -6,7 +6,7 @@
 #   scripts/snapshots.sh <out-dir> [app] [extra app args…]
 set -euo pipefail
 OUT="${1:?out dir}"
-APP="${2:-build/DerivedData/Build/Products/Release/SuckMyDisk.app}"
+APP="${2:-build/DerivedData/Build/Products/Release/lickmydisk.app}"
 shift $(( $# >= 2 ? 2 : 1 ))
 mkdir -p "$OUT"
 OUT="$(cd "$OUT" && pwd)"
@@ -14,7 +14,7 @@ rm -f "$OUT"/*.png "$OUT"/*.region
 open -n "$APP" --args --snapshot "$OUT" --snapshot-external "$@"
 sleep 2
 deadline=$((SECONDS + 240))
-while pgrep -f "$APP/Contents/MacOS/SuckMyDisk" >/dev/null && [ $SECONDS -lt $deadline ]; do
+while pgrep -f "$APP/Contents/MacOS/lickmydisk" >/dev/null && [ $SECONDS -lt $deadline ]; do
   for r in "$OUT"/*.region; do
     [ -e "$r" ] || continue
     sleep 0.3

@@ -17,52 +17,52 @@ import Testing
 
     static func release(tag: String = "v0.5.0", prerelease: Bool = false, assets: [String]) -> Data {
         let list = assets.map {
-            #"{"name":"\#($0)","size":10,"browser_download_url":"https://github.com/kadaliao/suck-my-disk/releases/download/\#(tag)/\#($0)"}"#
+            #"{"name":"\#($0)","size":10,"browser_download_url":"https://github.com/example/lickmydisk/releases/download/\#(tag)/\#($0)"}"#
         }
         return Data(#"""
-            {"tag_name":"\#(tag)","name":"SuckMyDisk","draft":false,"prerelease":\#(prerelease),
-             "published_at":"2026-11-08T10:00:00Z","html_url":"https://github.com/kadaliao/suck-my-disk/releases/tag/\#(tag)",
+            {"tag_name":"\#(tag)","name":"lickmydisk","draft":false,"prerelease":\#(prerelease),
+             "published_at":"2026-11-08T10:00:00Z","html_url":"https://github.com/example/lickmydisk/releases/tag/\#(tag)",
              "body":"notes","assets":[\#(list.joined(separator: ","))]}
             """#.utf8)
     }
 
     @Test func picksTheAppArchiveAndChecksums() throws {
-        let r = try Updates.parse(Self.release(assets: ["SHA256SUMS", "smd-0.5.0-macos.zip", "SuckMyDisk-0.5.0.dmg", "SuckMyDisk-0.5.0.zip"]))
+        let r = try Updates.parse(Self.release(assets: ["SHA256SUMS", "lmd-0.5.0-macos.zip", "lickmydisk-0.5.0.dmg", "lickmydisk-0.5.0.zip"]))
         #expect(r.version == AppVersion("0.5.0")!)
-        #expect(r.archiveName == "SuckMyDisk-0.5.0.zip")
-        #expect(r.archive.lastPathComponent == "SuckMyDisk-0.5.0.zip")
+        #expect(r.archiveName == "lickmydisk-0.5.0.zip")
+        #expect(r.archive.lastPathComponent == "lickmydisk-0.5.0.zip")
         #expect(r.checksums.lastPathComponent == "SHA256SUMS")
         #expect(r.published != nil)
     }
 
     @Test func refusesReleasesItCantInstall() {
-        #expect(throws: UpdateError.missingAsset("SuckMyDisk-0.5.0.zip")) {
-            try Updates.parse(Self.release(assets: ["SHA256SUMS", "SuckMyDisk-0.5.0.dmg"]))
+        #expect(throws: UpdateError.missingAsset("lickmydisk-0.5.0.zip")) {
+            try Updates.parse(Self.release(assets: ["SHA256SUMS", "lickmydisk-0.5.0.dmg"]))
         }
         #expect(throws: UpdateError.missingAsset("SHA256SUMS")) {
-            try Updates.parse(Self.release(assets: ["SuckMyDisk-0.5.0.zip"]))
+            try Updates.parse(Self.release(assets: ["lickmydisk-0.5.0.zip"]))
         }
         #expect(throws: UpdateError.noRelease) {
-            try Updates.parse(Self.release(prerelease: true, assets: ["SHA256SUMS", "SuckMyDisk-0.5.0.zip"]))
+            try Updates.parse(Self.release(prerelease: true, assets: ["SHA256SUMS", "lickmydisk-0.5.0.zip"]))
         }
         #expect(throws: UpdateError.noRelease) {
-            try Updates.parse(Self.release(tag: "v0.6.0-beta.1", assets: ["SHA256SUMS", "SuckMyDisk-0.6.0-beta.1.zip"]))
+            try Updates.parse(Self.release(tag: "v0.6.0-beta.1", assets: ["SHA256SUMS", "lickmydisk-0.6.0-beta.1.zip"]))
         }
     }
 
     @Test func takesLinksFromGitHubOnly() {
-        var json = String(decoding: Self.release(assets: ["SHA256SUMS", "SuckMyDisk-0.5.0.zip"]), as: UTF8.self)
+        var json = String(decoding: Self.release(assets: ["SHA256SUMS", "lickmydisk-0.5.0.zip"]), as: UTF8.self)
         json = json.replacingOccurrences(of: #""html_url":"https://github.com"#, with: #""html_url":"http://example.com"#)
         #expect(throws: UpdateError.noRelease) { try Updates.parse(Data(json.utf8)) }
     }
 
     @Test func neverInstallsOverTheSameOrANewerCopy() throws {
         let fx = try Fixture()
-        let installed = URL(fileURLWithPath: fx.path("Applications/SuckMyDisk.app"))
+        let installed = URL(fileURLWithPath: fx.path("Applications/lickmydisk.app"))
         try FileManager.default.createDirectory(at: installed.appendingPathComponent("Contents"), withIntermediateDirectories: true)
         let info: NSDictionary = ["CFBundleShortVersionString": "0.6.0"]
         info.write(to: installed.appendingPathComponent("Contents/Info.plist"), atomically: true)
-        let archive = URL(fileURLWithPath: fx.path("SuckMyDisk-0.5.1.zip"))
+        let archive = URL(fileURLWithPath: fx.path("lickmydisk-0.5.1.zip"))
         #expect { try Updates.install(archive, version: AppVersion("0.5.1")!, over: installed) } throws: { e in
             if case .cannotReplace = e as? UpdateError { return true } else { return false }
         }
@@ -74,33 +74,33 @@ import Testing
         let real = try adHocApp(in: fx, version: "0.5.0")
         let pack = URL(fileURLWithPath: fx.path("pack"))
         try FileManager.default.createDirectory(at: pack, withIntermediateDirectories: true)
-        try FileManager.default.createSymbolicLink(at: pack.appendingPathComponent("SuckMyDisk.app"), withDestinationURL: real)
-        let zip = fx.path("SuckMyDisk-0.5.0.zip")
+        try FileManager.default.createSymbolicLink(at: pack.appendingPathComponent("lickmydisk.app"), withDestinationURL: real)
+        let zip = fx.path("lickmydisk-0.5.0.zip")
         #expect(Shell.run(["/usr/bin/ditto", "-c", "-k", pack.path, zip]).ok)
-        let installed = URL(fileURLWithPath: fx.path("Applications/SuckMyDisk.app"))
+        let installed = URL(fileURLWithPath: fx.path("Applications/lickmydisk.app"))
         try FileManager.default.createDirectory(at: installed, withIntermediateDirectories: true)
-        #expect(throws: UpdateError.wrongApp("SuckMyDisk.app")) {
+        #expect(throws: UpdateError.wrongApp("lickmydisk.app")) {
             try Updates.unpack(URL(fileURLWithPath: zip), version: AppVersion("0.5.0")!, near: installed)
         }
     }
 
     @Test func readsChecksumsFile() {
         let a = String(repeating: "a", count: 64), b = String(repeating: "B", count: 64)
-        let sums = "\(a)  SuckMyDisk-0.5.0.dmg\n\(b)  SuckMyDisk-0.5.0.zip\n"
-        #expect(Updates.checksum(in: sums, for: "SuckMyDisk-0.5.0.zip") == b.lowercased())
-        #expect(Updates.checksum(in: sums, for: "SuckMyDisk-0.5.zip") == nil)
-        #expect(Updates.checksum(in: "short  SuckMyDisk-0.5.0.zip", for: "SuckMyDisk-0.5.0.zip") == nil)
+        let sums = "\(a)  lickmydisk-0.5.0.dmg\n\(b)  lickmydisk-0.5.0.zip\n"
+        #expect(Updates.checksum(in: sums, for: "lickmydisk-0.5.0.zip") == b.lowercased())
+        #expect(Updates.checksum(in: sums, for: "lickmydisk-0.5.zip") == nil)
+        #expect(Updates.checksum(in: "short  lickmydisk-0.5.0.zip", for: "lickmydisk-0.5.0.zip") == nil)
     }
 
     /// A minimal app bundle, ad-hoc signed: valid code, but not ours.
     func adHocApp(in fx: Fixture, version: String) throws -> URL {
-        let app = URL(fileURLWithPath: fx.path("SuckMyDisk.app"))
+        let app = URL(fileURLWithPath: fx.path("lickmydisk.app"))
         let macos = app.appendingPathComponent("Contents/MacOS")
         try FileManager.default.createDirectory(at: macos, withIntermediateDirectories: true)
         let info: NSDictionary = ["CFBundleIdentifier": Updates.bundleID, "CFBundleShortVersionString": version,
-                                  "CFBundleExecutable": "SuckMyDisk", "CFBundlePackageType": "APPL"]
+                                  "CFBundleExecutable": "lickmydisk", "CFBundlePackageType": "APPL"]
         info.write(to: app.appendingPathComponent("Contents/Info.plist"), atomically: true)
-        try FileManager.default.copyItem(atPath: "/usr/bin/true", toPath: macos.appendingPathComponent("SuckMyDisk").path)
+        try FileManager.default.copyItem(atPath: "/usr/bin/true", toPath: macos.appendingPathComponent("lickmydisk").path)
         let r = Shell.run(["/usr/bin/codesign", "--force", "--sign", "-", app.path])
         #expect(r.ok, "\(r.stderr)")
         return app
@@ -117,9 +117,9 @@ import Testing
 
     @Test func swapTradesPlacesAndDropsTheOldCopy() throws {
         let fx = try Fixture()
-        let installed = URL(fileURLWithPath: try fx.file("Applications/SuckMyDisk.app/Contents/old", text: "old"))
+        let installed = URL(fileURLWithPath: try fx.file("Applications/lickmydisk.app/Contents/old", text: "old"))
             .deletingLastPathComponent().deletingLastPathComponent()
-        let staged = URL(fileURLWithPath: try fx.file("stage/SuckMyDisk.app/Contents/new", text: "new"))
+        let staged = URL(fileURLWithPath: try fx.file("stage/lickmydisk.app/Contents/new", text: "new"))
             .deletingLastPathComponent().deletingLastPathComponent()
         #expect(Updates.blocker(for: installed) == nil)
         try Updates.swap(staged, into: installed)
@@ -131,16 +131,16 @@ import Testing
     }
 
     @Test func knowsWhereItCantReplaceItself() {
-        let translocated = URL(fileURLWithPath: "/private/var/folders/xy/T/AppTranslocation/1234/d/SuckMyDisk.app")
+        let translocated = URL(fileURLWithPath: "/private/var/folders/xy/T/AppTranslocation/1234/d/lickmydisk.app")
         #expect(Updates.blocker(for: translocated) != nil)
         #expect(Updates.blocker(for: URL(fileURLWithPath: "/System/Applications/Calculator.app")) != nil)
     }
 
     @Test func prunesOldDownloads() throws {
         let fx = try Fixture()
-        for n in ["SuckMyDisk-0.4.1.zip", "SuckMyDisk-0.5.0.zip", "SuckMyDisk-0.5.1.zip", "partial.tmp"] { try fx.file("u/" + n, text: "x") }
+        for n in ["lickmydisk-0.4.1.zip", "lickmydisk-0.5.0.zip", "lickmydisk-0.5.1.zip", "partial.tmp"] { try fx.file("u/" + n, text: "x") }
         Updates.pruneDownloads(in: URL(fileURLWithPath: fx.path("u")), keepingNewerThan: AppVersion("0.5.0")!)
-        #expect(try FileManager.default.contentsOfDirectory(atPath: fx.path("u")) == ["SuckMyDisk-0.5.1.zip"])
+        #expect(try FileManager.default.contentsOfDirectory(atPath: fx.path("u")) == ["lickmydisk-0.5.1.zip"])
     }
 
     @Test func relaunchHelperRunsInItsOwnSession() throws {

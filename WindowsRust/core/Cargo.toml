@@ -1,0 +1,22 @@
+[package]
+name = "lmd-core"
+version.workspace = true
+edition.workspace = true
+license.workspace = true
+
+[dependencies]
+anyhow.workspace = true
+chrono = { workspace = true, features = ["serde"] }
+serde = { version = "1", features = ["derive"] }
+serde_json.workspace = true
+rusqlite = { version = "0.37", features = ["bundled"] }
+uuid = { version = "1", features = ["v4", "serde"] }
+sha2 = "0.10"
+windows-core = "0.62.2"
+windows = { version = "0.62.2", features = [
+  "Win32_Foundation", "Win32_Security", "Win32_Storage_FileSystem",
+  "Win32_System_Com", "Win32_UI_Shell", "Win32_System_WindowsProgramming"
+] }
+
+[dev-dependencies]
+tempfile = "3"

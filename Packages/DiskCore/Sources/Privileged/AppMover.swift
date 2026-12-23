@@ -14,7 +14,7 @@ public struct AppMover: Sendable {
 
     /// Where apps may be taken from.
     public var folders: [String]
-    /// Apps that are never moved: SuckMyDisk itself.
+    /// Apps that are never moved: lickmydisk itself.
     public var keptIDs: Set<String>
     /// Whether the person may remove apps here: Finder asks an administrator too.
     public var isAdmin: @Sendable (uid_t) -> Bool
@@ -75,7 +75,7 @@ public struct AppMover: Sendable {
         guard let info = [path + "/Contents/Info.plist", path + "/WrappedBundle/Info.plist"]
                 .lazy.compactMap({ NSDictionary(contentsOfFile: $0) as? [String: Any] }).first,
               let id = info["CFBundleIdentifier"] as? String, !id.isEmpty else { return no("not an app") }
-        guard !keptIDs.contains(id) else { return no("SuckMyDisk doesn't remove itself") }
+        guard !keptIDs.contains(id) else { return no("lickmydisk doesn't remove itself") }
         guard !isOpen(path) else { return no("the app is open") }
 
         guard let home = home(uid) else { return no("no home folder for user \(uid)") }

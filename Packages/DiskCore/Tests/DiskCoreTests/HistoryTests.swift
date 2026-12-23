@@ -8,7 +8,7 @@ import Testing
 
     /// A history like `writeHistory` leaves: one row per thing per day, with a day missing.
     private func store(in f: Fixture) throws -> Store {
-        let store = try Store(url: URL(fileURLWithPath: f.path("smd.sqlite")))
+        let store = try Store(url: URL(fileURLWithPath: f.path("lmd.sqlite")))
         let rows: [(String, String, ThingKind, Double)] = [
             ("2026-11-01", "project:a", .project, 10), ("2026-11-01", "cache:b", .devCache, 5),
             ("2026-11-01", "model:old", .model, 2),

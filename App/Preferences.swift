@@ -32,7 +32,7 @@ enum Appearance: String, CaseIterable, Identifiable {
 
 /// The app's language. macOS reads a per-app choice from `AppleLanguages` in the app's own
 /// preferences at launch (System Settings → Language & Region → Applications writes the same key),
-/// so a change shows after the app reopens. The `smd` command keeps following the system.
+/// so a change shows after the app reopens. The `lmd` command keeps following the system.
 enum Language: String, CaseIterable, Identifiable {
     case system, zh, en
 
@@ -74,7 +74,7 @@ enum Language: String, CaseIterable, Identifiable {
     }
 }
 
-/// Whether SuckMyDisk keeps a Dock icon while it lives only in the menu bar.
+/// Whether lickmydisk keeps a Dock icon while it lives only in the menu bar.
 ///
 /// macOS keeps a regular app's Dock icon even when every window is minimized or closed, and
 /// this app already has a menu bar item. Switching the activation policy to `.accessory`

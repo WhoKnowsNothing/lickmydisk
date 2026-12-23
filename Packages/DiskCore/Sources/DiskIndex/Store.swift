@@ -1,12 +1,18 @@
 import Foundation
 import SQLite3
 
-/// Where SuckMyDisk keeps its index, history and journal.
+/// Where lickmydisk keeps its index, history and journal.
 public enum AppPaths {
     public static var supportDir: URL {
-        if let o = ProcessInfo.processInfo.environment["SMD_HOME"] { return URL(fileURLWithPath: o) }
+        if let o = ProcessInfo.processInfo.environment["LMD_HOME"] ?? ProcessInfo.processInfo.environment["SMD_HOME"] { return URL(fileURLWithPath: o) }
         let base = FileManager.default.urls(for: .applicationSupportDirectory, in: .userDomainMask)[0]
-        return base.appendingPathComponent("SuckMyDisk", isDirectory: true)
+        let folder = base.appendingPathComponent("lickmydisk", isDirectory: true)
+        let legacy = base.appendingPathComponent("SuckMyDisk", isDirectory: true)
+        if !FileManager.default.fileExists(atPath: folder.path),
+           FileManager.default.fileExists(atPath: legacy.appendingPathComponent("smd.sqlite").path) {
+            return legacy
+        }
+        return folder
     }
 
     public static func ensure() throws {
@@ -17,7 +23,11 @@ public enum AppPaths {
         supportDir.appendingPathComponent("index-\(volumeUUID).bin")
     }
 
-    public static var databaseURL: URL { supportDir.appendingPathComponent("smd.sqlite") }
+    public static var databaseURL: URL {
+        let current = supportDir.appendingPathComponent("lmd.sqlite")
+        let legacy = supportDir.appendingPathComponent("smd.sqlite")
+        return !FileManager.default.fileExists(atPath: current.path) && FileManager.default.fileExists(atPath: legacy.path) ? legacy : current
+    }
 }
 
 public enum StoreError: Error, CustomStringConvertible {

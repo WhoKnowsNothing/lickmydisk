@@ -14,7 +14,7 @@ import UniformTypeIdentifiers
 final class Fixture {
     let root: String
     init(_ name: String = #function) throws {
-        let base = NSTemporaryDirectory() + "smd-tests/" + UUID().uuidString.prefix(8)
+        let base = NSTemporaryDirectory() + "lmd-tests/" + UUID().uuidString.prefix(8)
         root = base + "/" + name.filter { $0.isLetter || $0.isNumber }
         try FileManager.default.createDirectory(atPath: root, withIntermediateDirectories: true)
     }
@@ -185,7 +185,7 @@ final class Fixture {
     }
 
     @Test func syntheticTreeFromFolderSizes() throws {
-        let root = "/nonexistent/smd-demo"
+        let root = "/nonexistent/lmd-demo"
         let t = try #require(ScanTree.synthetic(
             root: root,
             folders: [root + "/code/app/node_modules": 300, root + "/code/app": 50, root + "/Movies": 1000],
@@ -1228,8 +1228,8 @@ final class Flag: @unchecked Sendable {
     /// npm is `#!/usr/bin/env node`; launched from Finder, the app's PATH has no node.
     @Test func scriptsFindTheInterpreterNextToThem() throws {
         let f = try Fixture()
-        let interp = try f.file("bin/smd-fake-node", text: "#!/bin/sh\necho interpreter-ran\n")
-        let tool = try f.file("bin/tool", text: "#!/usr/bin/env smd-fake-node\n")
+        let interp = try f.file("bin/lmd-fake-node", text: "#!/bin/sh\necho interpreter-ran\n")
+        let tool = try f.file("bin/tool", text: "#!/usr/bin/env lmd-fake-node\n")
         for p in [interp, tool] { chmod(p, 0o755) }
         #expect(!Shell.searchDirs.contains(f.path("bin")))
         let r = Shell.run([tool])
@@ -1256,7 +1256,7 @@ final class Flag: @unchecked Sendable {
         try app(f, "Applications/Foo Pro.app", id: "com.example.foo.pro")      // extends Foo's id: gets its own data
         try app(f, "Applications/Vendor/Baz.app", id: "org.other.baz")          // a vendor folder
         try app(f, "Applications/Utilities/Qux.app", id: "com.example.qux")     // left out
-        try app(f, "Applications/SuckMyDisk.app", id: "com.kadaliao.SuckMyDisk")
+        try app(f, "Applications/lickmydisk.app", id: "app.lickmydisk")
         #expect(symlink(f.path("Applications/Foo.app"), f.path("Applications/Link.app")) == 0)
         let lib = "Library/"
         try f.file(lib + "Caches/com.example.foo/blob", mb: 2)

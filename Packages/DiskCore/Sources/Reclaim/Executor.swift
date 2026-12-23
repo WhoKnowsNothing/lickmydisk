@@ -255,8 +255,8 @@ public final class Executor {
                 if let r = mine.first(where: { $0.uid != getuid() }) {
                     guard elevate != nil else {
                         return finish(item, .skipped, 0,
-                                      L("\(name) 有后台服务以管理员权限在运行（\(r.summary)，PID \(r.pid)），要先停掉它才能卸载：在 SuckMyDisk 的设置里打开「卸载系统应用时不用输密码」，再试一次",
-                                        "\(name) has a background service running with administrator rights (\(r.summary), PID \(r.pid)) that must be stopped first: turn on “Uninstall system apps without a password” in SuckMyDisk's Settings and try again"),
+                                      L("\(name) 有后台服务以管理员权限在运行（\(r.summary)，PID \(r.pid)），要先停掉它才能卸载：在 lickmydisk 的设置里打开「卸载系统应用时不用输密码」，再试一次",
+                                        "\(name) has a background service running with administrator rights (\(r.summary), PID \(r.pid)) that must be stopped first: turn on “Uninstall system apps without a password” in lickmydisk's Settings and try again"),
                                       before: 0, after: 0)
                     }
                     rootOnly.insert(app)

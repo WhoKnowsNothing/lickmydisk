@@ -1,5 +1,5 @@
 name: Recognizer request / 识别请求
-description: A tool, cache, model store or app whose space SuckMyDisk doesn't explain yet. / SuckMyDisk 还认不出的工具、缓存、模型或应用数据。
+description: A tool, cache, model store or app whose space lickmydisk doesn't explain yet. / lickmydisk 还认不出的工具、缓存、模型或应用数据。
 labels: [enhancement]
 body:
   - type: input

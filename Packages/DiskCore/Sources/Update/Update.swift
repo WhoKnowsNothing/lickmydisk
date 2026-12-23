@@ -39,7 +39,7 @@ public struct Release: Sendable, Equatable {
     /// The release's GitHub page, for its notes.
     public var page: URL
     public var published: Date?
-    /// `SuckMyDisk-<version>.zip`: the stapled app.
+    /// `lickmydisk-<version>.zip`: the stapled app.
     public var archive: URL
     public var archiveName: String
     /// `SHA256SUMS`.
@@ -73,7 +73,7 @@ public enum UpdateError: LocalizedError, Equatable {
         case .signature(let m):
             return L("新版本的签名校验没通过，没有安装：\(m)", "The new version failed the signature check and wasn't installed: \(m)")
         case .wrongApp(let m):
-            return L("下载到的不是预期的 SuckMyDisk 版本：\(m)", "The download isn't the expected SuckMyDisk version: \(m)")
+            return L("下载到的不是预期的 lickmydisk 版本：\(m)", "The download isn't the expected lickmydisk version: \(m)")
         case .cannotReplace(let m):
             return m
         }
@@ -81,10 +81,15 @@ public enum UpdateError: LocalizedError, Equatable {
 }
 
 public enum Updates {
-    public static let repository = "kadaliao/suck-my-disk"
-    public static let bundleID = "com.kadaliao.SuckMyDisk"
+    public static let repository: String = {
+        guard let value = Bundle.main.object(forInfoDictionaryKey: "LMDReleaseRepository") as? String,
+              value.range(of: #"^[a-zA-Z0-9_.-]+/[a-zA-Z0-9_.-]+$"#, options: .regularExpression) != nil
+        else { return "" }
+        return value
+    }()
+    public static let bundleID = "app.lickmydisk"
     static let developerID = """
-        identifier "com.kadaliao.SuckMyDisk" and anchor apple generic \
+        identifier "app.lickmydisk" and anchor apple generic \
         and certificate 1[field.1.2.840.113635.100.6.2.6] and certificate leaf[field.1.2.840.113635.100.6.1.13] \
         and certificate leaf[subject.OU] = "HMDAVG9B8J"
         """
@@ -98,6 +103,7 @@ public enum Updates {
 
     /// The newest published release (GitHub's "latest" skips drafts and pre-releases).
     public static func latest(userAgent: String, session: URLSession = .shared) async throws -> Release {
+        guard !repository.isEmpty else { throw UpdateError.noRelease }
         var req = URLRequest(url: latestAPI, timeoutInterval: 30)
         req.setValue("application/vnd.github+json", forHTTPHeaderField: "Accept")
         req.setValue(userAgent, forHTTPHeaderField: "User-Agent")
@@ -124,7 +130,7 @@ public enum Updates {
         let b = try decoder.decode(Body.self, from: data)
         guard b.draft != true, b.prerelease != true, let version = AppVersion(b.tag_name) else { throw UpdateError.noRelease }
         let plain = b.tag_name.hasPrefix("v") ? String(b.tag_name.dropFirst()) : b.tag_name
-        let name = "SuckMyDisk-\(plain).zip"
+        let name = "lickmydisk-\(plain).zip"
         guard let zip = b.assets.first(where: { $0.name == name }) else { throw UpdateError.missingAsset(name) }
         guard let sums = b.assets.first(where: { $0.name == "SHA256SUMS" }) else { throw UpdateError.missingAsset("SHA256SUMS") }
         // The page is opened in the browser and the files are downloaded: GitHub over HTTPS only.
@@ -204,7 +210,7 @@ public enum Updates {
         }
     }
 
-    /// The app must be SuckMyDisk at exactly `version`, signed with the project's Developer ID,
+    /// The app must be lickmydisk at exactly `version`, signed with the project's Developer ID,
     /// notarized, and unmodified (every file, every architecture, nested code included).
     public static func verify(_ app: URL, version: AppVersion) throws {
         try checkSignature(app, requirement: requirement)
@@ -256,8 +262,8 @@ public enum Updates {
         let path = installed.path
         let readOnly = (try? installed.resourceValues(forKeys: [.volumeIsReadOnlyKey]))?.volumeIsReadOnly == true
         if path.contains("/AppTranslocation/") || readOnly {
-            return L("SuckMyDisk 正从磁盘映像或隔离位置运行。先把它拖进「应用程序」文件夹，之后它就能自己更新。",
-                     "SuckMyDisk is running from a disk image or a quarantined location. Move it into Applications; from there it can update itself.")
+            return L("lickmydisk 正从磁盘映像或隔离位置运行。先把它拖进「应用程序」文件夹，之后它就能自己更新。",
+                     "lickmydisk is running from a disk image or a quarantined location. Move it into Applications; from there it can update itself.")
         }
         let parent = installed.deletingLastPathComponent().path
         if access(parent, W_OK) != 0 || access(path, W_OK) != 0 {
@@ -332,8 +338,8 @@ public enum Updates {
         let fm = FileManager.default
         guard let names = try? fm.contentsOfDirectory(atPath: dir.path) else { return }
         for name in names {
-            let v = name.hasPrefix("SuckMyDisk-") && name.hasSuffix(".zip")
-                ? AppVersion(String(name.dropFirst("SuckMyDisk-".count).dropLast(".zip".count))) : nil
+            let v = name.hasPrefix("lickmydisk-") && name.hasSuffix(".zip")
+                ? AppVersion(String(name.dropFirst("lickmydisk-".count).dropLast(".zip".count))) : nil
             if v.map({ $0 <= current }) ?? true { try? fm.removeItem(at: dir.appendingPathComponent(name)) }
         }
     }

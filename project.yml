@@ -1,6 +1,6 @@
-name: SuckMyDisk
+name: lickmydisk
 options:
-  bundleIdPrefix: com.kadaliao
+  bundleIdPrefix: app
   deploymentTarget:
     macOS: "15.0"
   createIntermediateGroups: true
@@ -17,13 +17,13 @@ settings:
     CODE_SIGN_IDENTITY: "Apple Development: Xingyi Liao (6E3YWQMDNT)"
     ENABLE_HARDENED_RUNTIME: YES
 targets:
-  SuckMyDisk:
+  lickmydisk:
     type: application
     platform: macOS
     sources:
       - App
       # The helper's launchd job, where SMAppService looks for it.
-      - path: Helper/com.kadaliao.SuckMyDisk.helper.plist
+      - path: Helper/app.lickmydisk.helper.plist
         buildPhase:
           copyFiles:
             destination: wrapper
@@ -32,14 +32,14 @@ targets:
       - package: DiskCore
         product: DiskCore
       # Runs as root once the person turns it on in Settings; next to the app's own program.
-      - target: SuckMyDiskHelper
+      - target: LickMyDiskHelper
         embed: true
         codeSign: true
         copy:
           destination: executables
       # The command line, so it comes with every install and updates with the app. Not in
       # Contents/MacOS: a program there counts as the app itself (its preferences, its language).
-      - target: smd
+      - target: lmd
         embed: true
         codeSign: true
         copy:
@@ -47,16 +47,16 @@ targets:
           subpath: Contents/Helpers
     settings:
       base:
-        PRODUCT_BUNDLE_IDENTIFIER: com.kadaliao.SuckMyDisk
-        PRODUCT_NAME: SuckMyDisk
+        PRODUCT_BUNDLE_IDENTIFIER: app.lickmydisk
+        PRODUCT_NAME: lickmydisk
         GENERATE_INFOPLIST_FILE: YES
-        INFOPLIST_KEY_CFBundleDisplayName: SuckMyDisk
+        INFOPLIST_KEY_CFBundleDisplayName: lickmydisk
         INFOPLIST_KEY_LSApplicationCategoryType: public.app-category.utilities
         INFOPLIST_KEY_NSHumanReadableCopyright: "© 2026 Kada Liao"
-        INFOPLIST_KEY_NSAppleEventsUsageDescription: "SuckMyDisk asks Finder to empty the Trash, and to move apps that belong to the system to the Trash when you uninstall them."
+        INFOPLIST_KEY_NSAppleEventsUsageDescription: "lickmydisk asks Finder to empty the Trash, and to move apps that belong to the system to the Trash when you uninstall them."
         ENABLE_APP_SANDBOX: NO
         ASSETCATALOG_COMPILER_GLOBAL_ACCENT_COLOR_NAME: ""
-  SuckMyDiskHelper:
+  LickMyDiskHelper:
     type: tool
     platform: macOS
     sources:
@@ -67,29 +67,29 @@ targets:
         product: Privileged
     settings:
       base:
-        PRODUCT_BUNDLE_IDENTIFIER: com.kadaliao.SuckMyDisk.helper
-        PRODUCT_NAME: com.kadaliao.SuckMyDisk.helper
+        PRODUCT_BUNDLE_IDENTIFIER: app.lickmydisk.helper
+        PRODUCT_NAME: app.lickmydisk.helper
         SKIP_INSTALL: YES
         # An Info.plist inside the program: its bundle id becomes the signing identifier the app
         # checks. Without it codesign makes one up from the file name.
         GENERATE_INFOPLIST_FILE: YES
         CREATE_INFOPLIST_SECTION_IN_BINARY: YES
-        INFOPLIST_KEY_CFBundleDisplayName: SuckMyDisk Helper
+        INFOPLIST_KEY_CFBundleDisplayName: lickmydisk Helper
         # Xcode gives a command-line tool an application-identifier entitlement; the helper has none.
         ENTITLEMENTS_REQUIRED: NO
-  # The same program `swift build --product smd` makes, built here so the app can carry it.
-  smd:
+  # The same program `swift build --product lmd` makes, built here so the app can carry it.
+  lmd:
     type: tool
     platform: macOS
     sources:
-      - Packages/DiskCore/Sources/smd
+      - Packages/DiskCore/Sources/lmd
     dependencies:
       - package: DiskCore
         product: DiskCore
     settings:
       base:
-        PRODUCT_BUNDLE_IDENTIFIER: com.kadaliao.SuckMyDisk.smd
-        PRODUCT_NAME: smd
+        PRODUCT_BUNDLE_IDENTIFIER: app.lickmydisk.lmd
+        PRODUCT_NAME: lmd
         # The package builds it in Swift 6 mode.
         SWIFT_VERSION: "6.0"
         SKIP_INSTALL: YES

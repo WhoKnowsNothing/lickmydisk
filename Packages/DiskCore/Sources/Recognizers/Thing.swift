@@ -3,7 +3,7 @@ import Insights
 import Foundation
 
 public enum ThingKind: String, Codable, Sendable, CaseIterable {
-    // New kinds go at the end: `smd things` numbers items in report order.
+    // New kinds go at the end: `lmd things` numbers items in report order.
     case project, media, devCache, model, app, appData, system, largeFile, browser
 
     public var title: String {

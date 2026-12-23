@@ -7,7 +7,7 @@ public func L(_ zh: String, _ en: String) -> String {
 
 public enum Fmt {
     public static let isChinese: Bool = {
-        if let forced = ProcessInfo.processInfo.environment["SMD_LANG"] {
+        if let forced = ProcessInfo.processInfo.environment["LMD_LANG"] ?? ProcessInfo.processInfo.environment["SMD_LANG"] {
             return forced.hasPrefix("zh")
         }
         return (Locale.preferredLanguages.first ?? "en").hasPrefix("zh")

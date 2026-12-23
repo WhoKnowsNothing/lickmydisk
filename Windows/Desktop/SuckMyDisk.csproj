@@ -1,0 +1,14 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <PropertyGroup>
+    <OutputType>WinExe</OutputType>
+    <UseWPF>true</UseWPF>
+    <ApplicationIcon>App.ico</ApplicationIcon>
+    <Product>SuckMyDisk</Product>
+    <Description>SuckMyDisk · 磁盘空间分析</Description>
+  </PropertyGroup>
+  <ItemGroup>
+    <ProjectReference Include="../Smd.Core/Smd.Core.csproj" />
+    <EmbeddedResource Include="../../LICENSE" LogicalName="License" />
+    <Resource Include="../../docs/images/icon.png" Link="App.png" />
+  </ItemGroup>
+</Project>

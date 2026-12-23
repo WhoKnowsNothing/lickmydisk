@@ -22,35 +22,19 @@
     {
       "layers": [
         {
-          "image-name": "segment-1.svg",
-          "name": "segment-1"
-        },
-        {
-          "image-name": "segment-2.svg",
-          "name": "segment-2"
-        },
-        {
-          "image-name": "segment-3.svg",
-          "name": "segment-3"
-        },
-        {
-          "image-name": "segment-4.svg",
-          "name": "segment-4"
-        },
-        {
-          "image-name": "segment-5.svg",
-          "name": "segment-5"
+          "image-name": "lickmydisk.png",
+          "name": "lickmydisk"
         }
       ],
       "shadow": {
         "kind": "layer-color",
-        "opacity": 0.5
+        "opacity": 0.16
       },
       "translucency": {
-        "enabled": true,
-        "value": 0.25
+        "enabled": false,
+        "value": 0.0
       },
-      "specular": true
+      "specular": false
     }
   ],
   "supported-platforms": {

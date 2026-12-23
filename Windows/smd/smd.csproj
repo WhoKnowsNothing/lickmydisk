@@ -1,0 +1,11 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <PropertyGroup>
+    <OutputType>Exe</OutputType>
+    <InvariantGlobalization>false</InvariantGlobalization>
+  </PropertyGroup>
+  <ItemGroup>
+    <ProjectReference Include="../Smd.Core/Smd.Core.csproj" />
+    <EmbeddedResource Include="../../LICENSE" LogicalName="License" />
+    
+  </ItemGroup>
+</Project>

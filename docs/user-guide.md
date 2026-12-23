@@ -1,9 +1,11 @@
-# SuckMyDisk user guide
+# lickmydisk macOS user guide
+
+For Windows, see the [Windows guide](windows-port.md). The macOS screenshots show the upstream app and may have different branding.
 
 **English** · [简体中文](user-guide.zh-CN.md)
 
-This guide covers the app, the `smd` command line, the safety rules, and what
-SuckMyDisk reads and stores. For installation, see the [README](../README.md#install).
+This guide covers the app, the `lmd` command line, the safety rules, and what
+lickmydisk reads and stores. For installation, see the [README](../README.md#install).
 
 - [First run](#first-run)
 - [Full Disk Access](#full-disk-access)
@@ -17,8 +19,8 @@ SuckMyDisk reads and stores. For installation, see the [README](../README.md#ins
 - [Timeline](#timeline)
 - [Menu bar](#menu-bar)
 - [Live updates and rescanning](#live-updates-and-rescanning)
-- [Updating SuckMyDisk](#updating-suckmydisk)
-- [Command line (`smd`)](#command-line-smd)
+- [Updating lickmydisk](#updating-lickmydisk)
+- [Command line (`lmd`)](#command-line-lmd)
 - [Safety rules](#safety-rules)
 - [Data and privacy](#data-and-privacy)
 - [Uninstalling](#uninstalling)
@@ -27,11 +29,11 @@ SuckMyDisk reads and stores. For installation, see the [README](../README.md#ins
 
 ## First run
 
-The first time you open SuckMyDisk it scans the whole startup disk. On a disk
+The first time you open lickmydisk it scans the whole startup disk. On a disk
 with about five million files this takes half a minute to a minute; a pill at
 the bottom of the window shows the file count and bytes so far.
 
-When the scan finishes, SuckMyDisk recognizes projects, frames, caches and
+When the scan finishes, lickmydisk recognizes projects, frames, caches and
 models, and the overview appears. From then on the index is saved and kept
 current through FSEvents, so later launches only replay what changed while the
 app was closed (usually under a second).
@@ -42,7 +44,7 @@ preferred language, English otherwise. To pick one yourself, open **Settings**
 app reopens (**Relaunch Now** does it in a second or two, and scan results are
 kept). **Appearance** in the same place picks Light or Dark instead of
 following the system, and changes right away. **Hide the Dock icon when
-minimized to the menu bar** keeps SuckMyDisk out of the Dock once every window
+minimized to the menu bar** keeps lickmydisk out of the Dock once every window
 is minimized or closed: only the menu bar item stays, and opening a window
 brings the icon back.
 
@@ -50,24 +52,24 @@ brings the icon back.
 
 macOS asks for permission before an app reads some folders: Desktop,
 Documents, Downloads, iCloud Drive, photo, music and TV libraries, other apps'
-containers, and external and network volumes. Instead of raising a dialog for each one, SuckMyDisk leaves those
+containers, and external and network volumes. Instead of raising a dialog for each one, lickmydisk leaves those
 folders out until it has Full Disk Access, and the overview shows a banner
 saying what is missing. [External disks](#external-disks) are scanned as soon
-as they are plugged in once SuckMyDisk has Full Disk Access; without it, a
+as they are plugged in once lickmydisk has Full Disk Access; without it, a
 disk's page waits for you to click **Scan**, and macOS asks once.
 
 To grant it:
 
 1. Click **Open System Settings** in the banner, or go to System Settings →
    Privacy & Security → Full Disk Access.
-2. Turn on SuckMyDisk (use **+** to add it from `/Applications` if it is not
+2. Turn on lickmydisk (use **+** to add it from `/Applications` if it is not
    listed).
-3. Quit and reopen SuckMyDisk.
+3. Quit and reopen lickmydisk.
 
-For `smd`, macOS checks the terminal app that runs it, so grant Full Disk
+For `lmd`, macOS checks the terminal app that runs it, so grant Full Disk
 Access to your terminal (Terminal, iTerm2, Ghostty, …) instead.
 
-SuckMyDisk only reads file metadata to measure the disk. See
+lickmydisk only reads file metadata to measure the disk. See
 [Data and privacy](#data-and-privacy) for exactly what it opens.
 
 ## The window
@@ -105,7 +107,7 @@ disk you rarely need it; see [Live updates](#live-updates-and-rescanning).
   on), a link takes you to it. Apps are not counted here.
 - **Category cards.** One per reclaim list with its total (for Apps, the space
   the apps and their data take up); click to open it.
-- **Honest numbers.** Space SuckMyDisk can explain but not reclaim for you:
+- **Honest numbers.** Space lickmydisk can explain but not reclaim for you:
   - **Trash**: still uses space until emptied.
   - **Local snapshots**: created by macOS updates and Time Machine. Their
     space can't be measured by scanning, and deleted files stay allocated
@@ -159,7 +161,7 @@ an Xcode project, `pom.xml`, Gradle, `setup.py`, `Gemfile`, `pubspec.yaml`,
 `CMakeLists.txt`). Hidden folders in your home folder and `~/Library` are not
 searched for projects.
 
-Inside each project SuckMyDisk looks for build output and dependencies:
+Inside each project lickmydisk looks for build output and dependencies:
 
 | Artifact | Recognized when | Restore command |
 | --- | --- | --- |
@@ -183,7 +185,7 @@ strong (for example a lockfile exists, so a reinstall gives the same
 versions), and nothing in it changed in the last 7 days. Active projects are
 listed too, unticked, so you can still free their space by hand.
 
-Source code and `.git` are never touched. `smd wake` shows the commands to
+Source code and `.git` are never touched. `lmd wake` shows the commands to
 bring a project's dependencies back.
 
 ### Media
@@ -246,7 +248,7 @@ are not listed.
 **Why uv has three options.** uv installs packages into each `.venv` as APFS
 clones of its cache. Clones share data blocks, so clearing the cache alone
 frees only what no `.venv` uses, and deleting a `.venv` alone frees only what
-the cache doesn't hold. SuckMyDisk measures both and offers the combination
+the cache doesn't hold. lickmydisk measures both and offers the combination
 (cache + the environments of sleeping projects) when that is where the space
 really is. The warnings say how much stays shared.
 
@@ -271,7 +273,7 @@ Only these default locations are looked at: a custom `GRADLE_USER_HOME`,
 `ANDROID_HOME` or Maven `localRepository` is not. When one of these folders
 (or a folder above it, or a JDK, SDK component or device inside it) is a
 symlink, for example to keep it on an external disk, the item says where it
-points and shows no size: the scan doesn't follow symlinks, and SuckMyDisk
+points and shows no size: the scan doesn't follow symlinks, and lickmydisk
 never opens the target.
 
 ### Models
@@ -328,7 +330,7 @@ all your devices.
 
 Every app in `/Applications` and `~/Applications` (and one folder down, such
 as a vendor's folder), with the data it keeps in your Library, largest first.
-`Utilities`, apps macOS protects (Safari), symlinks and SuckMyDisk itself are
+`Utilities`, apps macOS protects (Safari), symlinks and lickmydisk itself are
 left out. Under each app's name: when it was last opened (from Finder's record
 and Spotlight) and where it is. Apps not opened for 90 days carry an
 "unused for N days" tag.
@@ -366,9 +368,9 @@ own folder (`com.microsoft`, say) is never taken for one of its apps.
 **Warnings** on Uninstall say when:
 
 - Finder will ask for an administrator password: apps from the App Store or an
-  installer belong to the system, so SuckMyDisk asks Finder to move them, just
+  installer belong to the system, so lickmydisk asks Finder to move them, just
   as if you dragged them to the Trash. The first time, macOS also asks whether
-  SuckMyDisk may control Finder. While Finder waits for your answer, the Clean
+  lickmydisk may control Finder. While Finder waits for your answer, the Clean
   Up page says so under the item; with no answer in two minutes the item
   fails and the app stays where it is. With
   [the helper](#uninstalling-without-a-password) on there is no dialog, and
@@ -397,31 +399,31 @@ Apps from the App Store or an installer belong to the system, so every time
 one goes to the Trash, Finder asks for an administrator password. To be asked
 only once, open **Settings** (⌘,) and turn on **Uninstall system apps without
 a password**. macOS opens System Settings → General → Login Items &
-Extensions; allow SuckMyDisk there (this is the one time it asks for your
-password or Touch ID). Back in SuckMyDisk the switch stays on, and from then
+Extensions; allow lickmydisk there (this is the one time it asks for your
+password or Touch ID). Back in lickmydisk the switch stays on, and from then
 on such an app goes to the Trash like any other.
 
-What you allowed is a small helper inside SuckMyDisk that macOS runs with
+What you allowed is a small helper inside lickmydisk that macOS runs with
 administrator rights. It is kept as small as it can be:
 
 - It does one thing: move an app that is directly in the Applications folder
   (or one folder down) to your own Trash. Not Utilities, not anything macOS
-  protects, not an app that is open, and not SuckMyDisk.
+  protects, not an app that is open, and not lickmydisk.
 - Before the move it stops what that app left running in the background (the
   service a VPN or security tool starts at boot, for one), which would
   otherwise keep running from the Trash. The launch files in
   `/Library/LaunchDaemons` and `/Library/LaunchAgents` that point into the
   app go to your Trash with it.
-- It only answers this copy of SuckMyDisk, checked by its signature, and only
+- It only answers this copy of lickmydisk, checked by its signature, and only
   for an administrator account, as Finder would.
-- It runs only while SuckMyDisk is uninstalling something and quits half a
+- It runs only while lickmydisk is uninstalling something and quits half a
   minute later.
-- If it can't move an app, SuckMyDisk asks Finder as before, and the journal
+- If it can't move an app, lickmydisk asks Finder as before, and the journal
   says why. Not for an app with a background service running as root: Finder
   can't stop that, so the item fails and says why.
 
 Turn it off with the same switch, or in System Settings. Only builds
-downloaded from GitHub have the helper, and `smd` doesn't use it.
+downloaded from GitHub have the helper, and `lmd` doesn't use it.
 
 ### App data
 
@@ -429,7 +431,7 @@ downloaded from GitHub have the helper, and `smd` doesn't use it.
 
 Large data that belongs to an app (1 GB or more): WeChat, Chrome, Lark,
 Notion, Claude's VM bundles, OrbStack, iPhone backups. Deleting these folders
-directly can break the app, so SuckMyDisk only tells you where to clean them
+directly can break the app, so lickmydisk only tells you where to clean them
 from inside the app, for example *WeChat → Settings → General → Storage*.
 To remove an app together with all its data, use [Apps](#apps) instead.
 
@@ -557,7 +559,7 @@ disk. Image sequences without a matching video go to the disk's own Trash,
 which frees nothing until you empty it.
 
 External disks are not followed live. A disk is scanned when it is plugged in
-(or when SuckMyDisk starts with it connected), when you click ↻ on its page,
+(or when lickmydisk starts with it connected), when you click ↻ on its page,
 and after Clean Up. Meanwhile the page shows what the last scan found and how
 long ago that was.
 
@@ -586,14 +588,14 @@ show, and it starts on the day of your first scan.
 ## Menu bar
 
 The menu bar shows free space. Click it for a small panel with free space, the
-capacity bar, how much can still be freed, and **Open SuckMyDisk**. The menu
+capacity bar, how much can still be freed, and **Open lickmydisk**. The menu
 bar item keeps following the disk while the app runs, even with the window
 closed. When a new version is waiting, the panel shows it with a button to
 install it.
 
 ## Live updates and rescanning
 
-After the first scan, SuckMyDisk watches the disk through FSEvents:
+After the first scan, lickmydisk watches the disk through FSEvents:
 
 - A changed folder is re-read on its own, a new folder is scanned, a removed
   one drops out. A 2 GB download shows up within a few seconds.
@@ -603,24 +605,23 @@ After the first scan, SuckMyDisk watches the disk through FSEvents:
   Following the disk costs about 1% of one CPU core.
 - Recognition (projects, frames, caches) reruns in the background when enough
   has changed.
-- On launch, and every time `smd` runs, only the events since the index was
+- On launch, and every time `lmd` runs, only the events since the index was
   last saved are replayed.
 
 A full rescan happens on its own when the event history can't be trusted:
 macOS dropped events, the volume's event database changed, or a new version of
-SuckMyDisk changed the index format. You can also rescan any time with ⌘R.
+lickmydisk changed the index format. You can also rescan any time with ⌘R.
 
-## Updating SuckMyDisk
+## Updating lickmydisk
 
-From version 0.5.0 on, SuckMyDisk keeps itself up to date from
-[GitHub Releases](https://github.com/kadaliao/suck-my-disk/releases):
+Automatic updates require an eligible signed macOS build with its own release repository. Local builds ship with updates off.
 
 - About once a day it asks GitHub for the latest release. When that is newer,
   it downloads the app in the background (about 4 MB) and checks it: the
   download must match the release's `SHA256SUMS`, and the app inside must be
-  SuckMyDisk at that version, signed with the same Developer ID as your copy
+  lickmydisk at that version, signed with the same Developer ID as your copy
   and notarized by Apple. Anything else is thrown away.
-- It installs the new version while SuckMyDisk is in the background with its
+- It installs the new version while lickmydisk is in the background with its
   window closed and nothing is scanning or cleaning: the app is replaced in
   one step, and it reopens in a second or two, still only in the menu bar.
   The index is saved first, so nothing is rescanned, and Full Disk Access
@@ -629,41 +630,38 @@ From version 0.5.0 on, SuckMyDisk keeps itself up to date from
   the new version with **Relaunch to Update**; clicked during a scan or a
   cleanup, it relaunches once that ends. Quitting installs it too.
 
-**Check for Updates…** in the SuckMyDisk menu checks right away and offers to
+**Check for Updates…** in the lickmydisk menu checks right away and offers to
 install. In **Settings** (⌘,) you can turn off automatic checks, or keep them
 and turn off **Download and install automatically**: a new version is then
 only offered, and installs when you click **Update**.
 
-SuckMyDisk can't replace itself when it runs from the disk image or from a
+lickmydisk can't replace itself when it runs from the disk image or from a
 quarantined location (move it into Applications first), or when your account
 can't write to its folder. It then links to the download page instead. Builds
 you make yourself don't update.
 
-## Command line (`smd`)
+## Command line (`lmd`)
 
-`smd` uses the same engine, index and journal as the app. Output follows the
-system language, not the app's Language setting; set `SMD_LANG=zh` or
-`SMD_LANG=en` to force one.
+`lmd` uses the same engine, index and journal as the app. Output follows the
+system language, not the app's Language setting; set `LMD_LANG=zh` or
+`LMD_LANG=en` to force one.
 
-`smd` comes inside the app (`SuckMyDisk.app/Contents/Helpers/smd`) and updates
-with it. When Homebrew installs the app, it links `smd` into its `bin` folder.
-Otherwise open **Settings** (⌘,) and click **Install** under **Command Line**:
-that links `/usr/local/bin/smd` to the app's copy and takes an administrator
-password once; **Remove** takes the link away. The same section points out
-other copies your shell may find first, such as Homebrew's separate `smd`
-formula or one from the CLI download, which don't update with the app.
+`lmd` comes inside the app (`lickmydisk.app/Contents/Helpers/lmd`) and updates
+with it. In **Settings** (⌘,), click **Install** under **Command Line** to
+link `/usr/local/bin/lmd` to the bundled executable. This needs an administrator
+password. **Remove** removes the link. Check for other copies earlier in your shell's search path.
 
-### `smd things`
+### `lmd things`
 
 What uses space and what can go. Read-only.
 
 ```sh
-smd things              # brings the index up to date, recognizes, prints the report
-smd things -v           # every group and every item
-smd things --json       # the full report as JSON
-smd things --days 60    # projects count as asleep after 60 days instead of 30
-smd things --rescan     # full disk scan first
-smd things /Volumes/Backup   # an external disk: projects and render frames on it
+lmd things              # brings the index up to date, recognizes, prints the report
+lmd things -v           # every group and every item
+lmd things --json       # the full report as JSON
+lmd things --days 60    # projects count as asleep after 60 days instead of 30
+lmd things --rescan     # full disk scan first
+lmd things /Volumes/Backup   # an external disk: projects and render frames on it
 ```
 
 Each reclaimable item gets a number:
@@ -682,65 +680,65 @@ Each reclaimable item gets a number:
 recorded) and `○` your own files (moved to the Trash). Long lists are cut
 short; `-v` shows every item and its number.
 
-### `smd reclaim`
+### `lmd reclaim`
 
 Runs a plan. **It is a dry run unless you add `--yes`.**
 
 ```sh
-smd reclaim                       # show the preselected plan
-smd reclaim --add 12,14           # also include items 12 and 14
-smd reclaim --remove 3            # leave item 3 out
-smd reclaim --select 1,2,5        # exactly these items instead of the preselection
-smd reclaim --add 12 --yes        # do it
-smd reclaim /Volumes/Backup --yes # the preselection on an external disk
+lmd reclaim                       # show the preselected plan
+lmd reclaim --add 12,14           # also include items 12 and 14
+lmd reclaim --remove 3            # leave item 3 out
+lmd reclaim --select 1,2,5        # exactly these items instead of the preselection
+lmd reclaim --add 12 --yes        # do it
+lmd reclaim /Volumes/Backup --yes # the preselection on an external disk
 ```
 
-Numbers refer to the last `smd things` report. `reclaim` reuses that report
-for an hour, so run `smd things` again if it has been longer or if the disk
+Numbers refer to the last `lmd things` report. `reclaim` reuses that report
+for an hour, so run `lmd things` again if it has been longer or if the disk
 changed a lot.
 
 The output lists each item with what will happen (`delete`, `trash`, or the
 command), then, with `--yes`, the space each one actually freed and the free
 space before and after.
 
-### `smd hibernate` and `smd wake`
+### `lmd hibernate` and `lmd wake`
 
 Put a whole project to sleep: delete all its rebuildable artifacts, keep the
 source and git.
 
 ```sh
-smd hibernate ~/code/my-old-app          # dry run
-smd hibernate ~/code/my-old-app --yes    # do it
-smd wake ~/code/my-old-app               # print the commands that bring it back
+lmd hibernate ~/code/my-old-app          # dry run
+lmd hibernate ~/code/my-old-app --yes    # do it
+lmd wake ~/code/my-old-app               # print the commands that bring it back
 ```
 
-The path must be a project root as shown by `smd things`. `wake` only prints
+The path must be a project root as shown by `lmd things`. `wake` only prints
 commands such as `cd ~/code/my-old-app && pnpm install`; it runs nothing.
 
-### `smd apps` and `smd uninstall`
+### `lmd apps` and `lmd uninstall`
 
 ```sh
-smd apps                         # every installed app, its size with data, caches, last opened
-smd apps --json                  # the same as JSON
-smd uninstall Zoom               # dry run: what goes to the Trash
-smd uninstall Zoom --yes         # do it
-smd uninstall Slack --keep-app   # dry run: only Slack's caches
-smd uninstall /Applications/Slack.app --keep-app --yes
+lmd apps                         # every installed app, its size with data, caches, last opened
+lmd apps --json                  # the same as JSON
+lmd uninstall Zoom               # dry run: what goes to the Trash
+lmd uninstall Zoom --yes         # do it
+lmd uninstall Slack --keep-app   # dry run: only Slack's caches
+lmd uninstall /Applications/Slack.app --keep-app --yes
 ```
 
-Name the app as `smd apps` shows it, by its file name, or by its path. The dry
+Name the app as `lmd apps` shows it, by its file name, or by its path. The dry
 run lists every data folder that would go and the warnings. Like
-`smd hibernate`, the app counts as picked by hand, and every
+`lmd hibernate`, the app counts as picked by hand, and every
 [safety rule](#safety-rules) still applies: an app that is running is
 skipped, naming the process. If an App Store app needs Finder and Finder can't
 be reached (over SSH, say), the item fails with a note to drag the app to the
-Trash yourself. Finder gets two minutes for its password dialog. `smd` always
+Trash yourself. Finder gets two minutes for its password dialog. `lmd` always
 goes through Finder: [the helper](#uninstalling-without-a-password) only
 answers the app. Ctrl-C stops
 the run the way the app's **Stop** does: the running step is ended, the item
 is reported as stopped and the rest is not run; a second Ctrl-C quits at once.
 
-### `smd journal`
+### `lmd journal`
 
 The last 50 actions: time, result (`done`, `skipped`, `failed`, `stopped`), action, space
 freed, and item. The app's cleanups are recorded here too. An item that didn't
@@ -748,31 +746,31 @@ go has the reason on the next line, and so does an app that
 [the helper](#uninstalling-without-a-password) passed on to Finder (a line
 starting with `helper:`).
 
-### `smd top`
+### `lmd top`
 
 The biggest items under a folder, from the index (no rescan).
 
 ```sh
-smd top                     # your home folder
-smd top ~/Library -n 50
+lmd top                     # your home folder
+lmd top ~/Library -n 50
 ```
 
 Tags explain special entries: `folded` (counted as a whole, such as
 `node_modules`), `other volume`, `unreadable`, `sparse`, and `shared` (data
 shared with other files through clones or hard links).
 
-### `smd scan`
+### `lmd scan`
 
 ```sh
-smd scan                    # full scan of the data volume; saves the index
-smd scan ~/code ~/Movies    # one-off scan of these folders; prints totals, saves nothing
-smd scan ~/code --threads 8
+lmd scan                    # full scan of the data volume; saves the index
+lmd scan ~/code ~/Movies    # one-off scan of these folders; prints totals, saves nothing
+lmd scan ~/code --threads 8
 ```
 
 A full scan prints how much of the data volume it could see and how much is
 hidden (snapshots, unreadable folders).
 
-### `smd bench`
+### `lmd bench`
 
 Scanner speed with 4, 8, 16 and 32 threads, for development. Defaults to
 `~/workspace`.
@@ -781,19 +779,19 @@ Scanner speed with 4, 8, 16 and 32 threads, for development. Defaults to
 
 | Variable | Effect |
 | --- | --- |
-| `SMD_LANG` | `zh` or `en` forces the output language |
-| `SMD_HOME` | Keep the index, report and journal in this folder instead of `~/Library/Application Support/SuckMyDisk` (the app keeps using the default) |
+| `LMD_LANG` | `zh` or `en` forces the output language |
+| `LMD_HOME` | Keep the index, report and journal in this folder instead of `~/Library/Application Support/lickmydisk` (the app keeps using the default) |
 
-### Using `smd` from scripts and coding agents
+### Using `lmd` from scripts and coding agents
 
-`smd things --json` prints the whole report: every group with its kind
+`lmd things --json` prints the whole report: every group with its kind
 (`project`, `media`, `devCache`, `model`, `app`, `appData`, `system`), size, last
 activity, and items with their tier, action, estimate, restore command,
 warnings and whether they are preselected. Progress messages go to stderr, so
 stdout is clean JSON.
 
-A safe pattern for an agent: read `smd things --json`, show the person what it
-plans to free, run `smd reclaim --select …` without `--yes` to get the dry
+A safe pattern for an agent: read `lmd things --json`, show the person what it
+plans to free, run `lmd reclaim --select …` without `--yes` to get the dry
 run, and only add `--yes` after they agree.
 
 ## Safety rules
@@ -857,22 +855,22 @@ These apply to the app and the CLI alike, and no recognizer can override them.
 ## Data and privacy
 
 Nothing about your disk leaves the Mac. There is no account and no telemetry.
-The only network requests are the [update check](#updating-suckmydisk): about
-once a day SuckMyDisk asks `api.github.com` for the latest release, and
+Only signed builds with a configured [update source](#updating-lickmydisk) check for updates. About
+once a day lickmydisk asks `api.github.com` for the latest release, and
 downloads it from GitHub when it is new. The requests carry the app's version
 and nothing else. Turn them off in Settings.
 
-**What it stores**, in `~/Library/Application Support/SuckMyDisk/`:
+Existing installations can reuse the previous database in place. New installations store the following files in `~/Library/Application Support/lickmydisk/`:
 
 | File | Contents |
 | --- | --- |
 | `index-<volume-uuid>.bin` | The disk index: names, sizes and dates of files and folders |
 | `last-report.json` | The latest recognition report |
 | `report-<volume-uuid>.json` | The latest report for an external disk (its index is an `index-<volume-uuid>.bin` too) |
-| `smd.sqlite` | Daily size history (for the Timeline) and the journal of every cleanup |
+| `lmd.sqlite` | Daily size history (for the Timeline) and the journal of every cleanup |
 
-A downloaded update waits in `~/Library/Caches/com.kadaliao.SuckMyDisk/Updates`
-until it is installed. Settings are in the `com.kadaliao.SuckMyDisk`
+A downloaded update waits in `~/Library/Caches/app.lickmydisk/Updates`
+until it is installed. Settings are in the `app.lickmydisk`
 preferences.
 
 **What it reads**
@@ -900,7 +898,7 @@ preferences.
   the ones inside a repository.
 - For covers in Large files and the Whole Disk preview: the **contents** of
   the file, read by Quick Look, only for files on screen (a group you opened,
-  a block you clicked). SuckMyDisk keeps covers in memory while it runs and
+  a block you clicked). lickmydisk keeps covers in memory while it runs and
   saves none (Quick Look may cache them, as it does for Finder). It makes none
   for a file iCloud hasn't downloaded, none in the privacy-protected folders
   without Full Disk Access, and none in demo or snapshot runs.
@@ -920,28 +918,25 @@ preferences.
 ## Uninstalling
 
 1. If you turned on [the helper](#uninstalling-without-a-password), turn it
-   off in Settings, and if you installed `smd` there, click **Remove** under
-   **Command Line**. Then quit SuckMyDisk.
-2. Delete `/Applications/SuckMyDisk.app`, and any separate `smd` you put on
+   off in Settings, and if you installed `lmd` there, click **Remove** under
+   **Command Line**. Then quit lickmydisk.
+2. Delete `/Applications/lickmydisk.app`, and any separate `lmd` you put on
    your `PATH`.
 3. Delete its data:
 
    ```sh
-   rm -rf ~/Library/Application\ Support/SuckMyDisk ~/Library/Caches/com.kadaliao.SuckMyDisk
-   defaults delete com.kadaliao.SuckMyDisk
+   rm -rf ~/Library/Application\ Support/lickmydisk ~/Library/Caches/app.lickmydisk
+   defaults delete app.lickmydisk
    ```
 
-4. Optionally remove SuckMyDisk from System Settings → Privacy & Security →
+4. Optionally remove lickmydisk from System Settings → Privacy & Security →
    Full Disk Access.
 
-If you installed with Homebrew, `brew uninstall --cask --zap suck-my-disk`
-does steps 1–3 (the data goes to the Trash) and removes its `smd` link;
-`brew uninstall smd` removes the separate formula if you have it.
 
 ## FAQ and troubleshooting
 
 **Why do the numbers differ from Finder or System Settings?**
-SuckMyDisk uses decimal units like Finder (1 GB = 1,000,000,000 bytes), but
+lickmydisk uses decimal units like Finder (1 GB = 1,000,000,000 bytes), but
 counts APFS clones and hard links once and reports the data volume, not the
 whole APFS container. The overview's *Honest numbers* section accounts for
 the rest: snapshots, unreadable folders, purgeable space, and the system
@@ -982,7 +977,7 @@ fails with `env: node: No such file or directory`, update to 0.3.1 or newer.
 
 **How do I get something back?**
 Rebuildable items: run the restore command shown in the list, in the journal
-(`smd journal`), or from `smd wake <project>`. Your files and uninstalled apps:
+(`lmd journal`), or from `lmd wake <project>`. Your files and uninstalled apps:
 open the Trash and use **Put Back**.
 
 **Uninstall was skipped: "… is running; quit it first".**
@@ -998,7 +993,7 @@ in Settings and uninstall again: the helper stops the service, then moves the
 app to the Trash.
 
 **Does uninstalling remove everything the app left?**
-Everything SuckMyDisk could match to it in your Library, which is listed under
+Everything lickmydisk could match to it in your Library, which is listed under
 the item before you confirm. It doesn't touch components installed for every
 user (`/Library`, privileged helpers; a warning says when there are some), or
 folders whose names don't give the app away. Apps with their own uninstaller
@@ -1007,9 +1002,9 @@ remove those better.
 **I uninstalled an app but free space didn't change.**
 It's in the Trash. Empty the Trash to get the space back.
 
-**macOS asked me whether SuckMyDisk may access a folder.**
+**macOS asked me whether lickmydisk may access a folder.**
 It shouldn't: without Full Disk Access those folders are skipped. Please
-[open an issue](https://github.com/kadaliao/suck-my-disk/issues) with the
+open an issue in the project repository with the
 folder's name and your macOS version.
 
 **The badge says "Not following".**
@@ -1018,22 +1013,22 @@ If it keeps happening, please open an issue.
 
 **Does it scan external drives?**
 Yes, in 0.4.0 and newer: each connected disk gets its own page (see
-[External disks](#external-disks)), and `smd things /Volumes/<name>` does the
+[External disks](#external-disks)), and `lmd things /Volumes/<name>` does the
 same from the command line. Earlier versions scan only the startup disk.
 
 **Can I change the 30-day "asleep" threshold?**
-In the CLI, with `smd things --days N`. The app uses 30 days.
+In the CLI, with `lmd things --days N`. The app uses 30 days.
 
-**Can I try SuckMyDisk without letting it scan my disk?**
+**Can I try lickmydisk without letting it scan my disk?**
 Start it in demo mode. It shows made-up projects, caches and models, reads
 nothing from your disk, writes nothing, and Clean Up only pretends. Quit any
-running SuckMyDisk first, then:
+running lickmydisk first, then:
 
 ```sh
-open -n -a SuckMyDisk --args --demo
+open -n -a lickmydisk --args --demo
 ```
 
-Demo mode needs SuckMyDisk 0.3.0 or later. The screenshots in this guide come
+Demo mode needs lickmydisk 0.3.0 or later. The screenshots in this guide come
 from it.
 
 **Upgrading made the first launch slow.**
@@ -1054,5 +1049,5 @@ The release notes say when that happens.
   setup yet.
 - Apps: data left behind by apps that are already gone is not listed, and
   components an app installed for every user are not removed.
-- `smd` doesn't update itself. Download it again from Releases when the app
+- `lmd` doesn't update itself. Download it again from Releases when the app
   updates.

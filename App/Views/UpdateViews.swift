@@ -129,7 +129,7 @@ struct SettingsView: View {
                     .onChange(of: hideDockIcon) { DockIcon.evaluate() }
                 if language.isChinese != Fmt.isChinese {
                     HStack {
-                        Text(L("重新打开 SuckMyDisk 后换成 English。", "Switches to 简体中文 when SuckMyDisk reopens.")
+                        Text(L("重新打开 lickmydisk 后换成 English。", "Switches to 简体中文 when lickmydisk reopens.")
                              + (updater.isBusy ? L("正在扫描或清理，结束后才能重新打开。", " It can reopen once scanning or cleaning ends.") : ""))
                             .font(.callout)
                             .foregroundStyle(.secondary)
@@ -141,8 +141,8 @@ struct SettingsView: View {
             } header: {
                 Text(L("通用", "General"))
             } footer: {
-                Text(L("开启后，窗口最小化或关闭后 SuckMyDisk 会从 Dock 里收起，只留菜单栏图标；从菜单栏打开窗口时图标回来。",
-                       "When on, SuckMyDisk leaves the Dock once every window is minimized or closed, and stays in the menu bar; opening a window brings the icon back."))
+                Text(L("开启后，窗口最小化或关闭后 lickmydisk 会从 Dock 里收起，只留菜单栏图标；从菜单栏打开窗口时图标回来。",
+                       "When on, lickmydisk leaves the Dock once every window is minimized or closed, and stays in the menu bar; opening a window brings the icon back."))
                     .font(.callout)
                     .foregroundStyle(.secondary)
             }
@@ -163,7 +163,7 @@ struct SettingsView: View {
                         }
                     } else {
                         HStack {
-                            Text(L("终端里还找不到 smd", "Your shell can't find smd yet"))
+                            Text(L("终端里还找不到 lmd", "Your shell can't find lmd yet"))
                             Spacer()
                             if cli.isWorking { ProgressView().controlSize(.small) }
                             Button(L("安装", "Install"), action: cli.install)
@@ -177,8 +177,8 @@ struct SettingsView: View {
                             .textSelection(.enabled)
                     }
                     if cli.installed == nil, !cli.appIsInPlace {
-                        Text(L("先把 SuckMyDisk 移到“应用程序”文件夹再安装：现在它从磁盘映像或下载文件夹里运行，链接会失效。",
-                               "Move SuckMyDisk to the Applications folder first: it is running from the disk image or Downloads, and a link to it there would break."))
+                        Text(L("先把 lickmydisk 移到“应用程序”文件夹再安装：现在它从磁盘映像或下载文件夹里运行，链接会失效。",
+                               "Move lickmydisk to the Applications folder first: it is running from the disk image or Downloads, and a link to it there would break."))
                             .font(.callout)
                             .foregroundStyle(.secondary)
                     }
@@ -190,8 +190,8 @@ struct SettingsView: View {
                 } header: {
                     Text(L("命令行", "Command Line"))
                 } footer: {
-                    Text(L("smd 和 App 用同一个引擎、同一份索引，加 --json 输出 JSON，方便脚本和编程 agent 调用；运行 smd help 看用法。它在 App 里面，跟着 App 一起更新。安装会在 /usr/local/bin 放一个指向它的链接，要输一次管理员密码；用 Homebrew 安装 App 时会自动链接。",
-                           "smd uses the same engine and index as the app and prints JSON with --json, for scripts and coding agents; run smd help to see what it does. It is inside the app and updates with it. Installing puts a link to it in /usr/local/bin and takes an administrator password once; Homebrew links it when it installs the app."))
+                    Text(L("lmd 和 App 用同一个引擎、同一份索引，加 --json 输出 JSON，方便脚本和编程 agent 调用；运行 lmd help 看用法。它在 App 里面，跟着 App 一起更新。安装会在 /usr/local/bin 放一个指向它的链接，要输一次管理员密码。",
+                           "lmd uses the same engine and index as the app and prints JSON with --json, for scripts and coding agents; run lmd help to see what it does. It is inside the app and updates with it. Installing puts a link to it in /usr/local/bin and takes an administrator password once."))
                         .font(.caption)
                         .foregroundStyle(.secondary)
                 }
@@ -202,7 +202,7 @@ struct SettingsView: View {
                 Toggle(L("卸载系统应用时不用输密码", "Uninstall system apps without a password"), isOn: helperOn)
                 if helper.state == .needsApproval {
                     HStack {
-                        Text(L("还差一步：在系统设置的“登录项与扩展”里允许 SuckMyDisk。", "One more step: allow SuckMyDisk in System Settings, under Login Items & Extensions."))
+                        Text(L("还差一步：在系统设置的“登录项与扩展”里允许 lickmydisk。", "One more step: allow lickmydisk in System Settings, under Login Items & Extensions."))
                             .font(.callout)
                             .foregroundStyle(.secondary)
                         Spacer()
@@ -259,19 +259,19 @@ struct SettingsView: View {
         }
     }
 
-    /// An smd that doesn't update with the app, or a link that no longer leads anywhere.
+    /// An lmd that doesn't update with the app, or a link that no longer leads anywhere.
     private func cliNote(_ c: CommandLineTool.Copy) -> String {
         let here = c.path == CommandLineTool.link && cli.installed == nil
         if c.broken {
             return here
-                ? L("\(c.path) 指向的 SuckMyDisk 已经不在原处，点“安装”重新链接。", "\(c.path) leads to a SuckMyDisk that is no longer there. Install links it again.")
-                : L("\(c.path) 指向的 SuckMyDisk 已经不在原处。用 Homebrew 装的话：brew reinstall --cask suck-my-disk",
-                    "\(c.path) leads to a SuckMyDisk that is no longer there. If Homebrew installed the app: brew reinstall --cask suck-my-disk")
+                ? L("\(c.path) 指向的 lickmydisk 已经不在原处，点“安装”重新链接。", "\(c.path) leads to a lickmydisk that is no longer there. Install links it again.")
+                : L("\(c.path) 指向的 lickmydisk 已经不在原处。请重新安装应用并检查命令行链接。",
+                    "\(c.path) leads to a lickmydisk that is no longer there. Reinstall the app and check the command line link.")
         }
         switch c.kind {
         case .formula:
-            return L("\(c.path) 是 Homebrew 单独装的 smd，不跟着 App 更新，终端可能先找到它。改用 App 里的这份：brew uninstall smd",
-                     "\(c.path) is Homebrew's separate smd: it doesn't update with the app, and your shell may find it first. To use the app's: brew uninstall smd")
+            return L("\(c.path) 是 Homebrew 单独装的 lmd，不跟着 App 更新，终端可能先找到它。改用 App 里的这份：brew uninstall lmd",
+                     "\(c.path) is Homebrew's separate lmd: it doesn't update with the app, and your shell may find it first. To use the app's: brew uninstall lmd")
         case .other:
             return here
                 ? L("\(c.path) 是单独放进去的一份，不跟着 App 更新。点“安装”会换成 App 里的这份。",
@@ -291,16 +291,16 @@ struct SettingsView: View {
         guard helper.available else {
             return L("只有从 GitHub Releases 下载的正式版本带这个助手。", "Only release builds downloaded from GitHub have this helper.")
         }
-        return L("App Store 和安装器装的应用属于系统，移到废纸篓要管理员密码。打开后，SuckMyDisk 会装一个以管理员权限运行的小助手，macOS 只在这时请你确认一次，之后卸载不再弹密码框。助手只做一件事：把“应用程序”文件夹里的应用移到你的废纸篓（应用留在后台运行的服务会先停掉），而且只听这份 SuckMyDisk 的；随时可以在这里或系统设置里关掉。",
-                 "Apps from the App Store or an installer belong to the system, so moving them to the Trash takes an administrator password. Turned on, SuckMyDisk installs a small helper that runs with administrator rights; macOS asks you to allow it once, and uninstalling no longer brings up a password dialog. The helper does one thing: move apps in the Applications folder to your Trash (stopping first any service the app left running in the background), and only when this copy of SuckMyDisk asks. Turn it off here or in System Settings at any time.")
+        return L("App Store 和安装器装的应用属于系统，移到废纸篓要管理员密码。打开后，lickmydisk 会装一个以管理员权限运行的小助手，macOS 只在这时请你确认一次，之后卸载不再弹密码框。助手只做一件事：把“应用程序”文件夹里的应用移到你的废纸篓（应用留在后台运行的服务会先停掉），而且只听这份 lickmydisk 的；随时可以在这里或系统设置里关掉。",
+                 "Apps from the App Store or an installer belong to the system, so moving them to the Trash takes an administrator password. Turned on, lickmydisk installs a small helper that runs with administrator rights; macOS asks you to allow it once, and uninstalling no longer brings up a password dialog. The helper does one thing: move apps in the Applications folder to your Trash (stopping first any service the app left running in the background), and only when this copy of lickmydisk asks. Turn it off here or in System Settings at any time.")
     }
 
     private var footer: String {
         guard updater.enabled else {
-            return L("只有从 GitHub Releases 下载的正式版本会自己更新。", "Only release builds downloaded from GitHub update themselves.")
+            return L("只有配置了更新仓库的签名发行版可以自动更新。", "Automatic updates require a signed release with an update repository.")
         }
-        return L("大约每天检查一次 GitHub Releases。新版本在后台下载，签名必须和这个版本出自同一个开发者、并经过 Apple 公证才会安装。安装在 SuckMyDisk 处于后台、窗口关着、没有扫描或清理时进行，一两秒后它自己重新打开；也会在你退出时装上。",
-                 "Checks GitHub Releases about once a day. A new version downloads in the background and installs only if it is signed by the same developer as this one and notarized by Apple. It installs while SuckMyDisk is in the background with its window closed and nothing is scanning or cleaning, then reopens in a second or two, or when you quit.")
+        return L("大约每天检查一次 GitHub Releases。新版本在后台下载，签名必须和这个版本出自同一个开发者、并经过 Apple 公证才会安装。安装在 lickmydisk 处于后台、窗口关着、没有扫描或清理时进行，一两秒后它自己重新打开；也会在你退出时装上。",
+                 "Checks GitHub Releases about once a day. A new version downloads in the background and installs only if it is signed by the same developer as this one and notarized by Apple. It installs while lickmydisk is in the background with its window closed and nothing is scanning or cleaning, then reopens in a second or two, or when you quit.")
     }
 
     private var lastChecked: String {

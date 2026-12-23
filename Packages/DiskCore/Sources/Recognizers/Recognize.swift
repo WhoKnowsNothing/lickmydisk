@@ -57,7 +57,7 @@ public enum Recognize {
         let system = SystemRecognizer.recognize(ctx, volume: volume)
         log(L("识别已安装的应用…", "Finding installed apps…"))
         let installed = AppRecognizer.recognize(ctx)
-        // Installed apps, then the newer kinds, go last, so the numbers `smd things` gives everything else stay put.
+        // Installed apps, then the newer kinds, go last, so the numbers `lmd things` gives everything else stay put.
         var all = projects + media + caches + models + apps + system + installed
         let appList = AppRecognizer.installed(in: ["/Applications", ctx.home + "/Applications"])
         log(L("查找其他大文件…", "Finding other large files…"))

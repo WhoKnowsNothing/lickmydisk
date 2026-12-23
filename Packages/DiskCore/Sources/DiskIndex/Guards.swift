@@ -23,7 +23,7 @@ public enum Guards {
     ].map { home + "/Library/" + $0 })
     static let deniedSuffixes = [".photoslibrary", ".musiclibrary", ".tvlibrary", ".imovielibrary", ".fcpbundle"]
 
-    /// True if the path must never be deleted or trashed by SuckMyDisk.
+    /// True if the path must never be deleted or trashed by lickmydisk.
     public static func isDenied(_ path: String) -> Bool {
         let p = Firmlinks.userPath((path as NSString).standardizingPath)
         if p == home || p == "/" || p == "/Users" || p == home + "/Library" || p == "/Volumes" || deniedFolders.contains(p) { return true }

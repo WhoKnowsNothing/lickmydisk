@@ -33,7 +33,7 @@ public enum AppRecognizer {
         var inside = false
     }
 
-    static let selfID = "com.kadaliao.SuckMyDisk"
+    static let selfID = "app.lickmydisk"
 
     /// On an app that belongs to the system. The app leaves it out once its helper is on.
     public static var passwordWarning: String {
@@ -134,7 +134,7 @@ public enum AppRecognizer {
     // MARK: apps
 
     /// The apps in `folders` and in their subfolders (vendor folders such as "Adobe Photoshop"),
-    /// except Utilities, symlinks, apps macOS protects, and SuckMyDisk itself.
+    /// except Utilities, symlinks, apps macOS protects, and lickmydisk itself.
     public static func installed(in folders: [String]) -> [App] {
         let fm = FileManager.default
         var out: [App] = []

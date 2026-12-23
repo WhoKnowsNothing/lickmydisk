@@ -1,0 +1,8 @@
+<Solution>
+  <Folder Name="/Desktop/">
+    <Project Path="Desktop/SuckMyDisk.csproj" />
+  </Folder>
+  <Project Path="Smd.Core/Smd.Core.csproj" />
+  <Project Path="smd/smd.csproj" />
+  <Project Path="Tests/Tests.csproj" />
+</Solution>

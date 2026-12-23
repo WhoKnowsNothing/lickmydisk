@@ -21,7 +21,7 @@ public final class DiskWatcher: @unchecked Sendable {
     private var pending = Batch()
     private var replayDone = false
     private var stream: FSEventStreamRef?
-    private let queue = DispatchQueue(label: "SuckMyDisk.fsevents", qos: .utility)
+    private let queue = DispatchQueue(label: "lickmydisk.fsevents", qos: .utility)
     private let since: UInt64
     /// Called on a background queue after new events arrive.
     public var onEvents: (@Sendable () -> Void)?

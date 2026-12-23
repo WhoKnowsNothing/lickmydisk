@@ -1,12 +1,17 @@
-# Changelog
+# lickmydisk changelog
 
 **English** · [简体中文](CHANGELOG.zh-CN.md)
 
-All notable changes to SuckMyDisk. The format follows
-[Keep a Changelog](https://keepachangelog.com/en/1.1.0/), and versions follow
-[semantic versioning](https://semver.org/).
-
 ## [Unreleased]
+
+### Windows 0.3.0
+
+- The x64 desktop app and `lmd.exe` share a Rust engine, support preview and execution, and use the Windows 0.2.0 schema and history.
+- [Windows setup and usage](docs/windows-port.md) includes the interactive treemap, timeline, cleanup scope and verification commands.
+
+## Upstream macOS releases
+
+This archive preserves the original release names and links for [SuckMyDisk](https://github.com/kadaliao/suck-my-disk). For the current lickmydisk build, see the [Windows guide](docs/windows-port.md) or [macOS guide](docs/user-guide.md).
 
 ## [0.12.0] - 2026-12-22
 

@@ -1,8 +1,8 @@
-# 参与贡献 SuckMyDisk
+# 参与贡献 lickmydisk
 
 [English](CONTRIBUTING.md) · **简体中文**
 
-感谢你来帮忙。SuckMyDisk 会删别人磁盘上的文件，所以这份指南主要讲的是怎样小心地做这件事。提 PR 之前请先读一遍。
+感谢你来帮忙。lickmydisk 会删别人磁盘上的文件，所以这份指南主要讲的是怎样小心地做这件事。提 PR 之前请先读一遍。
 
 - [参与方式](#参与方式)
 - [开发环境](#开发环境)
@@ -15,14 +15,16 @@
 
 ## 参与方式
 
-- **报告 bug**：用 bug 报告模板。写上 macOS 版本、SuckMyDisk 版本；如果问题和列出的内容有关，附上 `smd things` 的输出（或相关部分）。不想公开的路径可以先删掉。
-- **请求新的识别器**：某个工具、缓存或 App 占的空间，SuckMyDisk 还解释不了。请说明它把数据放在哪里、有没有自带的清理命令、删了之后怎么恢复。
+- **报告 bug**：用 bug 报告模板。写上 Windows 或 macOS 版本、lickmydisk 版本；如果问题和列出的内容有关，附上 `lmd things` 的输出（或相关部分）。不想公开的路径可以先删掉。
+- **请求新的识别器**：某个工具、缓存或 App 占的空间，lickmydisk 还解释不了。请说明它把数据放在哪里、有没有自带的清理命令、删了之后怎么恢复。
 - **修 bug 或做改进**：比小修小补大的改动，先开一个 issue，我们先把做法谈妥。
 - **改进文档，或者中英文措辞。**
 
-如果 SuckMyDisk 删了不该删的东西，不要开公开 issue，按 [SECURITY.md](SECURITY.md) 的说明报告。
+如果 lickmydisk 删了不该删的东西，不要开公开 issue，按 [SECURITY.md](SECURITY.md) 的说明报告。
 
 ## 开发环境
+
+Windows 构建与隔离样本测试见 [Windows 开发说明](docs/windows-port.zh-CN.md#构建与复验)。请在 `WindowsRust` 内运行 Cargo。下列构建步骤适用于 macOS。
 
 需要 Xcode 26 或更新版本，以及它支持的 macOS；构建 App 还需要 [XcodeGen](https://github.com/yonaskolb/XcodeGen)（`brew install xcodegen`）。
 
@@ -30,22 +32,22 @@
 
 ```sh
 cd Packages/DiskCore
-swift build                 # debug build: .build/debug/smd
+swift build                 # debug build: .build/debug/lmd
 swift test                  # all suites, a few seconds
-swift run smd things        # run the CLI
+swift run lmd things        # run the CLI
 ```
 
 **App。** Xcode 工程由 `project.yml` 生成，不提交到仓库：
 
 ```sh
 xcodegen generate
-open SuckMyDisk.xcodeproj
+open lickmydisk.xcodeproj
 ```
 
 `project.yml` 用的是维护者的证书签名。没有这些证书的话，用 ad-hoc 签名构建：
 
 ```sh
-xcodebuild -project SuckMyDisk.xcodeproj -scheme SuckMyDisk -configuration Debug \
+xcodebuild -project lickmydisk.xcodeproj -scheme lickmydisk -configuration Debug \
   -destination 'generic/platform=macOS' -derivedDataPath build/DerivedData \
   CODE_SIGN_IDENTITY=- DEVELOPMENT_TEAM= build
 ```
@@ -57,13 +59,13 @@ xcodebuild -project SuckMyDisk.xcodeproj -scheme SuckMyDisk -configuration Debug
 ## 测试时不要拿真实磁盘冒险
 
 - **用测试数据。** 测试会在临时目录里搭小目录树，并在识别上下文里打开 `allowAnyPath`。凡是改了「列出什么、预选什么、删什么」，都要照这个方式加一个测试。
-- **用单独的数据目录。** `SMD_HOME=/tmp/smd-dev swift run smd things` 会把索引、报告和日志放在别处，不影响你真正在用的那份。
-- **开发识别器时，不要运行 `smd reclaim --yes`，也不要点 App 里的「一键清理」**，除非你已经逐行看过预演结果。检查清理计划就用预演（不加 `--yes` 的 `smd reclaim`）。
-- **能不开界面就不开。** 大部分引擎改动用 `swift test` 和 `smd` 就能验证。App 的 `--snapshot <dir>` 模式会把每个页面渲染成 PNG 然后退出；`scripts/snapshots.sh` 能截出带真实 Liquid Glass 效果的图（要在有屏幕录制权限的终端里运行）。
+- **用单独的数据目录。** `LMD_HOME=/tmp/lmd-dev swift run lmd things` 会把索引、报告和日志放在别处，不影响你真正在用的那份。
+- **开发识别器时，不要运行 `lmd reclaim --yes`，也不要点 App 里的「一键清理」**，除非你已经逐行看过预演结果。检查清理计划就用预演（不加 `--yes` 的 `lmd reclaim`）。
+- **能不开界面就不开。** 大部分引擎改动用 `swift test` 和 `lmd` 就能验证。App 的 `--snapshot <dir>` 模式会把每个页面渲染成 PNG 然后退出；`scripts/snapshots.sh` 能截出带真实 Liquid Glass 效果的图（要在有屏幕录制权限的终端里运行）。
 - **改界面时用演示模式点一遍。** `--demo` 会让 App 显示一套虚构的项目、缓存和模型（`App/Demo.swift`）。它不读磁盘、不写索引，「清理」也只是做做样子：
 
   ```sh
-  open -n build/DerivedData/Build/Products/Debug/SuckMyDisk.app --args --demo
+  open -n build/DerivedData/Build/Products/Debug/lickmydisk.app --args --demo
   ```
 
 - **留意隐私弹窗。** 没有完全磁盘访问时，任何代码都不能读桌面、文稿、下载、iCloud 云盘、其他 App 的容器或 `/Volumes`。如果你的改动让 macOS 弹出了授权对话框，那就是 bug。
@@ -73,7 +75,7 @@ xcodebuild -project SuckMyDisk.xcodeproj -scheme SuckMyDisk -configuration Debug
 `docs/images/en` 和 `docs/images/zh-CN` 里的截图都来自演示模式，所以不会露出任何人的真实目录。改了界面之后，先编译 Release 版，再在有屏幕录制权限的终端里重新生成两套截图：
 
 ```sh
-xcodebuild -project SuckMyDisk.xcodeproj -scheme SuckMyDisk -configuration Release \
+xcodebuild -project lickmydisk.xcodeproj -scheme lickmydisk -configuration Release \
   -destination 'generic/platform=macOS' -derivedDataPath build/DerivedData build
 scripts/doc-screenshots.sh
 ```

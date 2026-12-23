@@ -42,49 +42,49 @@ STAGE="$OUT/stage"
 rm -rf "$OUT"
 mkdir -p "$STAGE"
 
-echo "▸ SuckMyDisk $VERSION"
+echo "▸ lickmydisk $VERSION"
 xcodegen generate --quiet
-xcodebuild -project SuckMyDisk.xcodeproj -scheme SuckMyDisk -configuration Release \
+xcodebuild -project lickmydisk.xcodeproj -scheme lickmydisk -configuration Release \
   -destination 'generic/platform=macOS' -derivedDataPath build/DerivedData \
   CODE_SIGN_IDENTITY="$IDENTITY" OTHER_CODE_SIGN_FLAGS="--timestamp" CODE_SIGN_INJECT_BASE_ENTITLEMENTS=NO \
   build -quiet
-ditto build/DerivedData/Build/Products/Release/SuckMyDisk.app "$STAGE/SuckMyDisk.app"
+ditto build/DerivedData/Build/Products/Release/lickmydisk.app "$STAGE/lickmydisk.app"
 # Installs come from GitHub: leave no runnable copy of the app in the build folder.
-rm -rf build/DerivedData/Build/Products/Release/SuckMyDisk.app
+rm -rf build/DerivedData/Build/Products/Release/lickmydisk.app
 
 # The command line is built with the app and lives inside it; the CLI download is the same file.
-SMD="$STAGE/SuckMyDisk.app/Contents/Helpers/smd"
+LMD="$STAGE/lickmydisk.app/Contents/Helpers/lmd"
 for arch in arm64 x86_64; do
-  lipo "$SMD" -verify_arch "$arch" || { echo "smd has no $arch slice" >&2; exit 1; }
+  lipo "$LMD" -verify_arch "$arch" || { echo "lmd has no $arch slice" >&2; exit 1; }
 done
 
-codesign --verify --deep --strict "$STAGE/SuckMyDisk.app"
+codesign --verify --deep --strict "$STAGE/lickmydisk.app"
 # The app only talks to a helper with this identifier and team, and the helper only to the app:
 # a build where they don't match would fall back to Finder's password dialog without a word.
-TEAM=$(codesign -dv "$STAGE/SuckMyDisk.app" 2>&1 | sed -nE 's/^TeamIdentifier=//p')
-HELPER="$STAGE/SuckMyDisk.app/Contents/MacOS/com.kadaliao.SuckMyDisk.helper"
-codesign --verify --strict -R="identifier \"com.kadaliao.SuckMyDisk.helper\" and anchor apple generic and certificate leaf[subject.OU] = \"$TEAM\"" "$HELPER"
-codesign --verify --strict -R="identifier \"com.kadaliao.SuckMyDisk\" and anchor apple generic and certificate leaf[subject.OU] = \"$TEAM\"" "$STAGE/SuckMyDisk.app"
-plutil -lint -s "$STAGE/SuckMyDisk.app/Contents/Library/LaunchDaemons/com.kadaliao.SuckMyDisk.helper.plist"
-codesign --verify --strict -R="identifier \"smd\" and anchor apple generic and certificate leaf[subject.OU] = \"$TEAM\"" "$SMD"
-"$SMD" help >/dev/null
+TEAM=$(codesign -dv "$STAGE/lickmydisk.app" 2>&1 | sed -nE 's/^TeamIdentifier=//p')
+HELPER="$STAGE/lickmydisk.app/Contents/MacOS/app.lickmydisk.helper"
+codesign --verify --strict -R="identifier \"app.lickmydisk.helper\" and anchor apple generic and certificate leaf[subject.OU] = \"$TEAM\"" "$HELPER"
+codesign --verify --strict -R="identifier \"app.lickmydisk\" and anchor apple generic and certificate leaf[subject.OU] = \"$TEAM\"" "$STAGE/lickmydisk.app"
+plutil -lint -s "$STAGE/lickmydisk.app/Contents/Library/LaunchDaemons/app.lickmydisk.helper.plist"
+codesign --verify --strict -R="identifier \"lmd\" and anchor apple generic and certificate leaf[subject.OU] = \"$TEAM\"" "$LMD"
+"$LMD" help >/dev/null
 
 if [ ${#NOTARY[@]} -gt 0 ]; then
   echo "▸ notarize"
   ditto -c -k "$STAGE" "$OUT/notarize.zip"
   xcrun notarytool submit "$OUT/notarize.zip" "${NOTARY[@]}" --wait
-  xcrun stapler staple "$STAGE/SuckMyDisk.app"
-  spctl --assess --type execute "$STAGE/SuckMyDisk.app"
+  xcrun stapler staple "$STAGE/lickmydisk.app"
+  spctl --assess --type execute "$STAGE/lickmydisk.app"
   rm "$OUT/notarize.zip"
 fi
 
 # The disk image people download: the app next to a link to /Applications.
 echo "▸ dmg"
-DMG="$OUT/SuckMyDisk-$VERSION.dmg"
+DMG="$OUT/lickmydisk-$VERSION.dmg"
 mkdir -p "$OUT/dmg"
-ditto "$STAGE/SuckMyDisk.app" "$OUT/dmg/SuckMyDisk.app"
+ditto "$STAGE/lickmydisk.app" "$OUT/dmg/lickmydisk.app"
 ln -s /Applications "$OUT/dmg/Applications"
-hdiutil create -quiet -volname "SuckMyDisk $VERSION" -srcfolder "$OUT/dmg" -fs APFS -format ULFO -ov "$DMG"
+hdiutil create -quiet -volname "lickmydisk $VERSION" -srcfolder "$OUT/dmg" -fs APFS -format ULFO -ov "$DMG"
 rm -rf "$OUT/dmg"
 codesign --sign "$IDENTITY" --timestamp "$DMG"
 if [ ${#NOTARY[@]} -gt 0 ]; then
@@ -93,8 +93,8 @@ if [ ${#NOTARY[@]} -gt 0 ]; then
   spctl --assess --type open --context context:primary-signature "$DMG"
 fi
 
-ditto -c -k --keepParent "$STAGE/SuckMyDisk.app" "$OUT/SuckMyDisk-$VERSION.zip"
-ditto -c -k "$SMD" "$OUT/smd-$VERSION-macos.zip"
+ditto -c -k --keepParent "$STAGE/lickmydisk.app" "$OUT/lickmydisk-$VERSION.zip"
+ditto -c -k "$LMD" "$OUT/lmd-$VERSION-macos.zip"
 # Only the archives stay: a loose copy of the app here would show up in Spotlight and Open With.
 rm -rf "$STAGE"
 (cd "$OUT" && shasum -a 256 ./*.dmg ./*.zip | sed 's| \./| |' > SHA256SUMS)

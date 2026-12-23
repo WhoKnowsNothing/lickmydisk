@@ -1,0 +1,28 @@
+lickmydisk  |  Windows x64  |  简体中文
+
+双击 lickmydisk.exe 即可运行。可以先点「查看演示」熟悉界面。
+选盘，选择文件夹，或将一个文件夹拖进窗口。扫描本身不清理文件。
+按 F5 重扫，Ctrl+O 选择文件夹，Ctrl 加减号缩放，Ctrl+0 复原。
+
+「全盘」里点方块进入下层，Esc 返回。时间线展示同一位置的扫描结果。
+选中条目后打开「清理预演」，核对完整路径、操作和恢复提示。
+「休眠…」只选择指定项目可重建的产物，会替换已有清单。
+
+项目产物和工具缓存会永久清除。自存的文件请先备份或取消选择。
+个人文件只移入 Windows 回收站，不立即释放空间。需要时到回收站还原。
+只在本机固定 NTFS 盘上执行。停止后已完成的操作不会回滚。
+「清理记录」里的恢复命令可复制，请自行核对后在对应项目中运行。
+未核实外部工具时仅提供指引。程序运行无需 .NET，NuGet 清理另需 dotnet。
+
+命令行可独立运行，在解压目录打开 PowerShell
+  .\lmd.exe --help
+  .\lmd.exe things . --json
+  .\lmd.exe reclaim .
+  .\lmd.exe journal
+reclaim 和 hibernate 默认只预演，明确加 --yes 才会执行。
+
+历史默认在 %LOCALAPPDATA%\lickmydisk\history.db。
+如已有 SuckMyDisk 0.2.0 历史且新库不存在，继续使用原数据库。
+可设置 LMD_HOME 隔离数据。清理记录和 JSON 含路径，分享前请检查。
+本地构建无数字签名。SHA256SUMS.txt 可用于校验包内文件。
+

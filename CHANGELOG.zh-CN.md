@@ -1,10 +1,17 @@
-# 更新日志
+# lickmydisk 更新日志
 
 [English](CHANGELOG.md) · **简体中文**
 
-SuckMyDisk 的所有重要变化都记在这里。格式参照 [Keep a Changelog](https://keepachangelog.com/zh-CN/1.1.0/)，版本号遵循[语义化版本](https://semver.org/lang/zh-CN/)。
-
 ## [未发布]
+
+### Windows 0.3.0
+
+- x64 桌面版和 `lmd.exe` 共用 Rust 引擎，支持预演、执行和读取 Windows 0.2.0 的数据格式与历史。
+- [Windows 使用说明](docs/windows-port.zh-CN.md)涵盖交互方块图、时间线、清理范围和复验命令。
+
+## macOS 上游版本记录
+
+此处保留 [SuckMyDisk](https://github.com/kadaliao/suck-my-disk) 的原始版本名称和链接。lickmydisk 当前功能见 [Windows 说明](docs/windows-port.zh-CN.md)和 [macOS 指南](docs/user-guide.zh-CN.md)。
 
 ## [0.12.0] - 2026-12-22
 

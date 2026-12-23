@@ -3,7 +3,7 @@ import Foundation
 /// macOS asks the user before an app reads some folders: Desktop, Documents,
 /// Downloads, iCloud Drive, photo, music and TV libraries, other apps' data,
 /// removable and network volumes.
-/// Without Full Disk Access, SuckMyDisk leaves those alone instead of raising
+/// Without Full Disk Access, lickmydisk leaves those alone instead of raising
 /// a dialog — during scans and, above all, during live updates.
 public enum Privacy {
     /// Checked without a prompt: reading TCC's own database never asks, it just fails.

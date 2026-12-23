@@ -44,7 +44,7 @@ final class AppDelegate: NSObject, NSApplicationDelegate {
 }
 
 @main
-struct SuckMyDiskApp: App {
+struct LickMyDiskApp: App {
     @NSApplicationDelegateAdaptor(AppDelegate.self) private var delegate
     @State private var model: AppModel
     @State private var updater: Updater
@@ -68,7 +68,7 @@ struct SuckMyDiskApp: App {
     }
 
     var body: some Scene {
-        Window("SuckMyDisk", id: "main") {
+        Window("lickmydisk", id: "main") {
             RootView()
                 .environment(model)
                 .environment(updater)

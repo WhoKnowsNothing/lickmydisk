@@ -4,9 +4,9 @@ import Observation
 import os
 import Update
 
-private let log = Logger(subsystem: "com.kadaliao.SuckMyDisk", category: "update")
+private let log = Logger(subsystem: "app.lickmydisk", category: "update")
 
-/// Keeps SuckMyDisk current from GitHub Releases. It checks about once a day, downloads a newer
+/// Keeps lickmydisk current from GitHub Releases. It checks about once a day, downloads a newer
 /// version in the background, and installs it when nobody is looking (or on quit).
 @MainActor @Observable
 final class Updater {
@@ -45,7 +45,7 @@ final class Updater {
     }
 
     let current: AppVersion
-    /// Release builds update themselves; Xcode builds, demo and screenshot runs don't.
+    /// Only signed builds with their own release source can update automatically.
     let enabled: Bool
     /// Why this copy can't replace itself (running from a disk image, no permission), or nil.
     let blocker: String?
@@ -59,18 +59,18 @@ final class Updater {
     private static let interval: TimeInterval = 24 * 3600
     private static let retry: TimeInterval = 3600
 
-    private var userAgent: String { "SuckMyDisk/\(current) (macOS)" }
+    private var userAgent: String { "lickmydisk/\(current) (macOS)" }
     private var installed: URL { Bundle.main.bundleURL }
     private var downloads: URL {
         FileManager.default.urls(for: .cachesDirectory, in: .userDomainMask)[0]
-            .appendingPathComponent("com.kadaliao.SuckMyDisk/Updates", isDirectory: true)
+            .appendingPathComponent("app.lickmydisk/Updates", isDirectory: true)
     }
 
     init(enabled: Bool) {
         let d = UserDefaults.standard
         let version = Bundle.main.object(forInfoDictionaryKey: "CFBundleShortVersionString") as? String
         current = version.flatMap(AppVersion.init) ?? AppVersion("0")!
-        self.enabled = enabled && Updates.isReleaseBuild
+        self.enabled = enabled && !Updates.repository.isEmpty && Updates.isReleaseBuild
         blocker = Updates.blocker(for: Bundle.main.bundleURL)
         checksAutomatically = d.object(forKey: "updates.check") as? Bool ?? true
         installsAutomatically = d.object(forKey: "updates.install") as? Bool ?? true
@@ -136,7 +136,7 @@ final class Updater {
         guard enabled else {
             if userInitiated {
                 alert(L("这个版本不会自己更新", "This copy doesn't update itself"),
-                      L("只有从 GitHub Releases 下载的正式版本会自己更新。", "Only release builds downloaded from GitHub update themselves."))
+                      L("只有配置了更新仓库的签名发行版可以自动更新。", "Automatic updates require a signed release with an update repository."))
             }
             return
         }
@@ -162,7 +162,7 @@ final class Updater {
             state = .idle
             if userInitiated {
                 alert(L("已经是最新版本", "You're up to date"),
-                      L("SuckMyDisk \(current) 是最新版本。", "SuckMyDisk \(current) is the newest version."))
+                      L("lickmydisk \(current) 是最新版本。", "lickmydisk \(current) is the newest version."))
             }
             return
         }
@@ -288,9 +288,9 @@ final class Updater {
     private func offer(_ r: Release) {
         let a = NSAlert()
         if case .installed = state {
-            a.messageText = L("SuckMyDisk \(r.version) 已经装好", "SuckMyDisk \(r.version) is installed")
+            a.messageText = L("lickmydisk \(r.version) 已经装好", "lickmydisk \(r.version) is installed")
         } else {
-            a.messageText = L("SuckMyDisk \(r.version) 可以更新了", "SuckMyDisk \(r.version) is available")
+            a.messageText = L("lickmydisk \(r.version) 可以更新了", "lickmydisk \(r.version) is available")
         }
         if let blocker {
             a.informativeText = L("你现在用的是 \(current)。", "You have \(current). ") + blocker

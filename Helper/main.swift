@@ -1,7 +1,7 @@
 import Foundation
 import Privileged
 
-// SuckMyDisk's helper. launchd starts it as root when the app connects, and it quits once
+// lickmydisk's helper. launchd starts it as root when the app connects, and it quits once
 // nobody has asked for anything for a while. See `Privileged` for what it does and for whom.
 
 /// One at a time, and the place the idle timer lives.
@@ -56,7 +56,7 @@ final class Listener: NSObject, NSXPCListenerDelegate {
     }
 }
 
-// Only SuckMyDisk signed by the team that signed this helper may connect; the system checks
+// Only lickmydisk signed by the team that signed this helper may connect; the system checks
 // every message against it. A helper with no team can't tell who is calling, so it won't run.
 guard let team = Privileged.ownTeam(),
       let rule = Privileged.requirement(identifier: Privileged.appID, team: team) else {

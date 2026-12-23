@@ -6,7 +6,7 @@
 #   scripts/doc-screenshots.sh [app]
 set -euo pipefail
 cd "$(dirname "$0")/.."
-APP="${1:-build/DerivedData/Build/Products/Release/SuckMyDisk.app}"
+APP="${1:-build/DerivedData/Build/Products/Release/lickmydisk.app}"
 TMP="$(mktemp -d)"
 trap 'rm -rf "$TMP"' EXIT
 

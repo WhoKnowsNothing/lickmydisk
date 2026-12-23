@@ -1,8 +1,8 @@
-# Contributing to SuckMyDisk
+# Contributing to lickmydisk
 
 **English** · [简体中文](CONTRIBUTING.zh-CN.md)
 
-Thanks for helping. SuckMyDisk deletes files on people's disks, so this guide
+Thanks for helping. lickmydisk deletes files on people's disks, so this guide
 is mostly about doing that carefully. Please read it before opening a pull
 request.
 
@@ -17,21 +17,23 @@ request.
 
 ## Ways to help
 
-- **Report a bug** with the bug report template. Include your macOS version,
-  the SuckMyDisk version, and the output of `smd things` (or the relevant part
+- **Report a bug** with the bug report template. Include your Windows or macOS version,
+  the lickmydisk version, and the output of `lmd things` (or the relevant part
   of it) when the problem is about what is listed. Edit out paths you don't
   want to share.
-- **Ask for a recognizer**: a tool, cache or app whose space SuckMyDisk
+- **Ask for a recognizer**: a tool, cache or app whose space lickmydisk
   doesn't explain yet. Say where it keeps its data, whether it has its own
   cleanup command, and how to get the data back.
 - **Fix or improve something.** For anything bigger than a small fix, open an
   issue first so we can agree on the approach.
 - **Improve the docs or the Chinese / English wording.**
 
-If SuckMyDisk deleted something it shouldn't have, do not file a public
+If lickmydisk deleted something it shouldn't have, do not file a public
 issue; follow [SECURITY.md](SECURITY.md).
 
 ## Development setup
+
+For Windows use the [Rust workspace and isolated package tests](docs/windows-port.md#build-and-verify). Run Cargo inside `WindowsRust`. The remaining build steps here target macOS.
 
 Requirements: Xcode 26 or later on a macOS it supports, and
 [XcodeGen](https://github.com/yonaskolb/XcodeGen) (`brew install xcodegen`)
@@ -41,9 +43,9 @@ for the app.
 
 ```sh
 cd Packages/DiskCore
-swift build                 # debug build: .build/debug/smd
+swift build                 # debug build: .build/debug/lmd
 swift test                  # all suites, a few seconds
-swift run smd things        # run the CLI
+swift run lmd things        # run the CLI
 ```
 
 **App.** The Xcode project is generated from `project.yml` and is not
@@ -51,14 +53,14 @@ committed:
 
 ```sh
 xcodegen generate
-open SuckMyDisk.xcodeproj
+open lickmydisk.xcodeproj
 ```
 
 `project.yml` signs with the maintainer's certificates. Without them, build
 with an ad-hoc signature:
 
 ```sh
-xcodebuild -project SuckMyDisk.xcodeproj -scheme SuckMyDisk -configuration Debug \
+xcodebuild -project lickmydisk.xcodeproj -scheme lickmydisk -configuration Debug \
   -destination 'generic/platform=macOS' -derivedDataPath build/DerivedData \
   CODE_SIGN_IDENTITY=- DEVELOPMENT_TEAM= build
 ```
@@ -74,13 +76,13 @@ Run `xcodegen generate` again whenever you add, remove or rename files in
 - **Use fixtures.** Tests build small trees in temporary folders and set
   `allowAnyPath` on the recognizer context. Add a test like that for every
   change in what gets listed, preselected or deleted.
-- **Use a separate data folder.** `SMD_HOME=/tmp/smd-dev swift run smd things`
+- **Use a separate data folder.** `LMD_HOME=/tmp/lmd-dev swift run lmd things`
   keeps the index, report and journal away from your real ones.
-- **Never run `smd reclaim --yes` or the app's Clean Up while developing a
+- **Never run `lmd reclaim --yes` or the app's Clean Up while developing a
   recognizer** unless you have read the dry run line by line. The dry run
-  (`smd reclaim` without `--yes`) is the tool for checking a plan.
+  (`lmd reclaim` without `--yes`) is the tool for checking a plan.
 - **Prefer headless checks.** Most engine changes can be verified with
-  `swift test` and `smd`. The app's `--snapshot <dir>` mode renders every
+  `swift test` and `lmd`. The app's `--snapshot <dir>` mode renders every
   section to PNG and quits; `scripts/snapshots.sh` captures them with real
   Liquid Glass (run it from a terminal with Screen Recording permission).
 - **Click through UI changes in demo mode.** `--demo` fills the app with
@@ -88,7 +90,7 @@ Run `xcodegen generate` again whenever you add, remove or rename files in
   from the disk, writes no index, and its Clean Up only pretends:
 
   ```sh
-  open -n build/DerivedData/Build/Products/Debug/SuckMyDisk.app --args --demo
+  open -n build/DerivedData/Build/Products/Debug/lickmydisk.app --args --demo
   ```
 
 - **Mind privacy prompts.** Without Full Disk Access, nothing may read
@@ -103,7 +105,7 @@ Release app and regenerate both sets from a terminal that has Screen
 Recording permission:
 
 ```sh
-xcodebuild -project SuckMyDisk.xcodeproj -scheme SuckMyDisk -configuration Release \
+xcodebuild -project lickmydisk.xcodeproj -scheme lickmydisk -configuration Release \
   -destination 'generic/platform=macOS' -derivedDataPath build/DerivedData build
 scripts/doc-screenshots.sh
 ```

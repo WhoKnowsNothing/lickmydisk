@@ -179,7 +179,7 @@ final class CleanRun {
     }
 }
 
-private let log = Logger(subsystem: "com.kadaliao.SuckMyDisk", category: "live")
+private let log = Logger(subsystem: "app.lickmydisk", category: "live")
 
 @MainActor @Observable
 final class AppModel {

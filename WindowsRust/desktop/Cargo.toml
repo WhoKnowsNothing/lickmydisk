@@ -1,0 +1,24 @@
+[package]
+name = "lmd-desktop"
+version.workspace = true
+edition.workspace = true
+license.workspace = true
+
+[[bin]]
+name = "lickmydisk"
+path = "src/main.rs"
+
+[dependencies]
+lmd-core.workspace = true
+chrono.workspace = true
+iced = { version = "0.14.0", default-features = false, features = ["tiny-skia", "crisp", "canvas", "tokio", "advanced-shaping", "image-without-codecs"] }
+rfd = "0.16.1"
+image = { version = "0.25", default-features = false, features = ["ico"] }
+
+[build-dependencies]
+winresource = "0.1"
+
+
+[dev-dependencies]
+iced_test = "0.14"
+tempfile = "3"

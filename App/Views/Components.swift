@@ -535,7 +535,7 @@ struct MenuBarPanel: View {
             }
             .font(.callout)
             UpdateMenuRow()
-            Button(L("打开 SuckMyDisk", "Open SuckMyDisk")) {
+            Button(L("打开 lickmydisk", "Open lickmydisk")) {
                 openWindow(id: "main")
                 NSApp.activate()
             }

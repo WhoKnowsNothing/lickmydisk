@@ -1,21 +1,19 @@
 import AppKit
 import DiskIndex
 
-/// `smd`, the command line, is inside the app (Contents/Helpers/smd), so it comes with every
-/// install and updates with the app. Homebrew's cask links it into Homebrew's bin folder; for a
-/// copy dragged from the disk image, Settings links it into /usr/local/bin, which every shell
-/// searches (/etc/paths), with an administrator password.
+/// `lmd`, the command line, is inside the app (Contents/Helpers/lmd), so it comes with every
+/// install and updates with the app. Settings can link it into /usr/local/bin with an administrator password.
 @MainActor @Observable
 final class CommandLineTool {
     /// The link Settings makes and removes.
-    static let link = "/usr/local/bin/smd"
+    static let link = "/usr/local/bin/lmd"
 
-    /// An `smd` a shell may find.
+    /// An `lmd` a shell may find.
     struct Copy: Identifiable, Equatable {
         enum Kind {
-            /// A link to the program inside a SuckMyDisk app.
+            /// A link to the program inside a lickmydisk app.
             case app
-            /// Homebrew's separate `smd` formula: it doesn't update with the app.
+            /// Homebrew's separate `lmd` formula: it doesn't update with the app.
             case formula
             /// A program put there by hand, from the CLI download: it doesn't update either.
             case other
@@ -37,14 +35,14 @@ final class CommandLineTool {
     private(set) var problem: String?
 
     init() {
-        let p = Bundle.main.bundleURL.appending(path: "Contents/Helpers/smd").path
+        let p = Bundle.main.bundleURL.appending(path: "Contents/Helpers/lmd").path
         bundled = FileManager.default.isExecutableFile(atPath: p) ? p : nil
         refresh()
     }
 
     /// Homebrew's bin on Apple silicon, the one in /etc/paths (and Homebrew's on Intel), and ~/.local/bin.
     private static var places: [String] {
-        ["/opt/homebrew/bin", "/usr/local/bin", NSHomeDirectory() + "/.local/bin"].map { $0 + "/smd" }
+        ["/opt/homebrew/bin", "/usr/local/bin", NSHomeDirectory() + "/.local/bin"].map { $0 + "/lmd" }
     }
 
     /// The copy that updates with the app, if a shell can find one.
@@ -57,7 +55,7 @@ final class CommandLineTool {
         return !p.contains("/AppTranslocation/") && !p.hasPrefix("/Volumes/")
     }
 
-    /// Installing replaces what is at /usr/local/bin/smd, except Homebrew's own link there (Intel Macs).
+    /// Installing replaces what is at /usr/local/bin/lmd, except Homebrew's own link there (Intel Macs).
     var canInstall: Bool {
         bundled != nil && appIsInPlace && copies.first { $0.path == Self.link }?.kind != .formula
     }
@@ -69,8 +67,8 @@ final class CommandLineTool {
             guard target != nil || fm.fileExists(atPath: path) else { return nil }
             let broken = target != nil && !fm.fileExists(atPath: path)
             let real = broken ? target! : URL(fileURLWithPath: path).resolvingSymlinksInPath().path
-            let kind: Copy.Kind = real.hasSuffix(".app/Contents/Helpers/smd") ? .app
-                : real.contains("/Cellar/smd/") ? .formula : .other
+            let kind: Copy.Kind = real.hasSuffix(".app/Contents/Helpers/lmd") ? .app
+                : real.contains("/Cellar/lmd/") ? .formula : .other
             return Copy(path: path, kind: kind, broken: broken)
         }
     }
@@ -78,19 +76,19 @@ final class CommandLineTool {
     func install() {
         guard let bundled, canInstall else { return }
         run("/bin/mkdir -p /usr/local/bin && /bin/ln -sfn \(Self.quote(bundled)) \(Self.link)",
-            prompt: L("SuckMyDisk 要在 /usr/local/bin 放一个 smd 命令行的链接。",
-                      "SuckMyDisk wants to link its smd command line into /usr/local/bin."))
+            prompt: L("lickmydisk 要在 /usr/local/bin 放一个 lmd 命令行的链接。",
+                      "lickmydisk wants to link its lmd command line into /usr/local/bin."))
     }
 
-    /// Only the link to an app's smd: a program someone put there by hand stays.
+    /// Only the link to an app's lmd: a program someone put there by hand stays.
     func remove() {
         guard let here = copies.first(where: { $0.path == Self.link }), here.kind == .app else { return }
         run("if [ -L \(Self.link) ]; then /bin/rm \(Self.link); fi",
-            prompt: L("SuckMyDisk 要删掉 /usr/local/bin 里的 smd 链接。",
-                      "SuckMyDisk wants to remove the smd link from /usr/local/bin."))
+            prompt: L("lickmydisk 要删掉 /usr/local/bin 里的 lmd 链接。",
+                      "lickmydisk wants to remove the lmd link from /usr/local/bin."))
     }
 
-    /// macOS asks for the password; nothing of SuckMyDisk runs as root. The script and prompt go in
+    /// macOS asks for the password; nothing of lickmydisk runs as root. The script and prompt go in
     /// as arguments, so nothing in them needs AppleScript quoting.
     private func run(_ script: String, prompt: String) {
         isWorking = true

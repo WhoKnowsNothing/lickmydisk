@@ -3,17 +3,17 @@
 <plist version="1.0">
 <dict>
 	<key>Label</key>
-	<string>com.kadaliao.SuckMyDisk.helper</string>
+	<string>app.lickmydisk.helper</string>
 	<key>BundleProgram</key>
-	<string>Contents/MacOS/com.kadaliao.SuckMyDisk.helper</string>
+	<string>Contents/MacOS/app.lickmydisk.helper</string>
 	<key>MachServices</key>
 	<dict>
-		<key>com.kadaliao.SuckMyDisk.helper</key>
+		<key>app.lickmydisk.helper</key>
 		<true/>
 	</dict>
 	<key>AssociatedBundleIdentifiers</key>
 	<array>
-		<string>com.kadaliao.SuckMyDisk</string>
+		<string>app.lickmydisk</string>
 	</array>
 </dict>
 </plist>
