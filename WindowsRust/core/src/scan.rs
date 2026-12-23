@@ -442,9 +442,15 @@ fn visit(
     Ok(())
 }
 
+fn age_days(at: &Time, modified: i64) -> i64 {
+    // FILETIME counts 100 ns intervals from 1601-01-01 UTC.
+    let ticks = 116_444_736_000_000_000
+        + at.timestamp() * 10_000_000
+        + i64::from(at.timestamp_subsec_nanos() / 100);
+    (ticks.saturating_sub(modified) / 864_000_000_000).max(0)
+}
+
 fn aggregate(s: &mut Snapshot, cancel: &Cancel) -> Result<()> {
-    let ticks = s.at.timestamp() * 10_000_000 + 116_444_736_000_000_000;
-    let age = |t: i64| (ticks.saturating_sub(t) / 864_000_000_000).max(0);
     for id in (0..s.nodes.len()).rev() {
         cancel.check()?;
         let (head, tail) = s.nodes.split_at_mut(id + 1);
@@ -482,7 +488,7 @@ fn aggregate(s: &mut Snapshot, cancel: &Cancel) -> Result<()> {
             if i.uncertain {
                 i.warning = Some("部分内容无法核实，仅统计已确认的空间".into());
             } else if i.treatment == Treatment::Rebuild {
-                i.warning = if n.latest == 0 || age(n.latest) < 7 {
+                i.warning = if n.latest == 0 || age_days(&s.at, n.latest) < 7 {
                     Some("近 7 天有改动或时间未知，未预选")
                 } else if !i.proof.strong {
                     Some("需手动确认重建条件")
@@ -502,7 +508,7 @@ fn aggregate(s: &mut Snapshot, cancel: &Cancel) -> Result<()> {
             && let Some(id) = i.proof.owner
         {
             let time = s.nodes[id].source;
-            i.idle_days = (time > 0).then(|| age(time));
+            i.idle_days = (time > 0).then(|| age_days(&s.at, time));
             i.suggested = i.proof.strong
                 && i.idle_days >= Some(30)
                 && i.warning.is_none()
@@ -537,4 +543,22 @@ fn reorder(s: &mut Snapshot) {
         *group = group.iter().map(|id| remap[id]).collect();
         true
     });
+}
+
+#[cfg(test)]
+mod tests {
+    use super::*;
+
+    #[test]
+    fn age_changes_at_the_exact_filetime_boundary() {
+        let modified = 116_444_736_000_000_000 + 1_234_567;
+        for days in [7, 30, 90] {
+            let at = chrono::DateTime::from_timestamp(days * 86_400, 123_456_700)
+                .unwrap()
+                .fixed_offset();
+            assert_eq!(age_days(&at, modified + 1), days - 1);
+            assert_eq!(age_days(&at, modified), days);
+            assert_eq!(age_days(&at, modified - 1), days);
+        }
+    }
 }
